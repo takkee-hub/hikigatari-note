@@ -662,6 +662,7 @@ body.focus-performance.focus-hide-beat-boxes #songMain .bar-wrap > .bar-beat-gui
 /* Ver.101 fix16: compact performance transport; retain existing settings under disclosure. */
 body.focus-performance #focusControls{display:block!important;width:100%;min-width:0}
 #compactPerformanceBar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;width:100%}
+@media(max-width:700px){#compactSeek{display:none}}
 #compactPerformanceBar > button{min-height:34px!important;padding:5px 9px!important;font-size:13px!important}
 #compactPerformanceBar .compact-control{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;font-size:12px}
 #compactPerformanceBar .compact-control button{min-height:32px!important;min-width:32px;padding:3px 7px!important;font-size:16px!important}
@@ -1365,7 +1366,7 @@ header>.mode-tabs #backToLibrary101{flex:0 0 auto!important}
  body.focus-performance #v100State{font-size:11px!important;}
  body.focus-performance #mobileViewSettings{
   grid-area:settings!important;display:grid!important;
-  grid-template-columns:1.15fr 1fr .75fr .75fr .8fr!important;
+  grid-template-columns:1.15fr 1fr .75fr .75fr!important;
   gap:5px!important;width:100%!important;min-width:0!important;
   margin:0!important;padding:0!important;align-items:stretch!important;
  }
@@ -1377,8 +1378,17 @@ header>.mode-tabs #backToLibrary101{flex:0 0 auto!important}
   font-size:clamp(11px,3vw,14px)!important;line-height:1.2!important;
   border-radius:9px!important;white-space:nowrap!important;
  }
- body.focus-performance #mobileViewSettings>label{display:flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;}
- body.focus-performance #mobileViewSettings input{width:42px!important;min-width:0!important;max-width:100%!important;padding:4px 2px!important;font-size:14px!important;box-sizing:border-box!important;}
+ body.focus-performance #mobileViewSettings>label{
+  grid-column:span 2;display:flex!important;align-items:center!important;
+  justify-content:center!important;gap:6px!important;
+ }
+ body.focus-performance #mobileViewSettings #mobileBpm{
+  flex:none;width:64px!important;min-width:64px!important;max-width:none!important;
+  padding:4px 6px!important;font-size:16px!important;box-sizing:border-box!important;
+  text-align:center;appearance:textfield;
+ }
+ #mobileBpm::-webkit-inner-spin-button,#mobileBpm::-webkit-outer-spin-button{appearance:none;margin:0}
+ body.focus-performance #mobileViewSettings #mobilePlaybackToggle{grid-column:span 2}
  body.focus-performance #v100Transport{
   grid-area:transport!important;display:grid!important;
   grid-template-columns:repeat(3,minmax(0,1fr))!important;
@@ -1403,7 +1413,6 @@ header>.mode-tabs #backToLibrary101{flex:0 0 auto!important}
 }
 @media (max-width:380px){
  body.focus-performance #mobileViewSettings{grid-template-columns:repeat(4,minmax(0,1fr))!important;}
- body.focus-performance #mobileViewSettings>label{grid-column:1/-1!important;min-height:36px!important;}
 }
 </style>
 <style id="measure-add-visible-fix"><!-- -->
@@ -1432,6 +1441,85 @@ header>.mode-tabs #backToLibrary101{flex:0 0 auto!important}
  #songMain #sheet .bar-wrap > .bar-beat-guide .beat-code{font-size:11px!important;}
 }
 </style>
+<style id="score-layout-style">
+#songMain #sheet .line.score-row{overflow-x:auto;padding:3px}
+#songMain #sheet .line.score-row > .bars{
+ display:grid!important;
+ grid-template-columns:repeat(var(--score-columns), minmax(var(--score-min-column), 1fr))!important;
+ column-gap:6px!important;
+}
+#songMain #sheet[data-lyric-frame="row"] .line.score-row > .bars{
+ grid-template-rows:repeat(5, auto);
+ gap:0!important;
+}
+#songMain #sheet[data-lyric-frame="row"] .score-row .bar-wrap{
+ display:grid;
+ grid-template-rows:subgrid;
+ grid-row:span 5;
+}
+#songMain #sheet[data-lyric-frame="row"] .bar-wrap > .meter-change{grid-row:1;justify-self:start}
+#songMain #sheet[data-lyric-frame="row"] .bar-wrap > button.edit-lyric{grid-row:2}
+#songMain #sheet[data-lyric-frame="row"] .bar-wrap > .measure-beat-dots{grid-row:3}
+#songMain #sheet[data-lyric-frame="row"] .bar-wrap > .bar-beat-guide{grid-row:4;margin-inline:3px}
+#songMain #sheet[data-lyric-frame="row"] .bar-wrap > .word{
+ grid-row:5;
+ border-inline-width:0;
+ border-radius:0;
+}
+#songMain #sheet[data-lyric-frame="row"] .bar-wrap:first-child > .word{
+ border-inline-start-width:1px;border-start-start-radius:6px;border-end-start-radius:6px;
+}
+#songMain #sheet[data-lyric-frame="row"] .bar-wrap:last-child > .word{
+ border-inline-end-width:1px;border-start-end-radius:6px;border-end-end-radius:6px;
+}
+.score-layout-menu{position:relative;min-width:0;text-align:left}
+.score-layout-menu > summary{cursor:pointer;padding:6px 8px;font-size:14px}
+.score-layout-fields{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 8px;font-size:14px}
+.score-layout-fields select{max-width:none!important;font:inherit}
+#editQuickBar .score-layout-menu > summary,
+#compactPerformanceBar .score-layout-menu > summary,
+#mobileViewSettings .score-layout-menu > summary{
+ display:flex;align-items:center;justify-content:center;min-height:44px;
+ padding:7px 12px;border:1px solid #79a8c5;border-radius:9px;color:#fff;
+ background:#28516b;font-weight:700;white-space:nowrap;list-style:none;
+}
+.score-layout-menu > summary::-webkit-details-marker{display:none}
+.score-layout-menu[open] > summary{background:#146587!important}
+.score-layout-menu:focus-within{z-index:91}
+.score-layout-menu .score-layout-fields{
+ background:#173449;border:1px solid #6588a4;border-radius:8px;color:#f4f9ff;
+}
+#editQuickBar .score-layout-menu .score-layout-fields,
+#compactPerformanceBar .score-layout-menu .score-layout-fields{
+ position:absolute;top:calc(100% + 5px);left:0;width:max-content;
+ max-width:min(240px,calc(100vw - 45px));display:grid;
+}
+#compactPerformanceBar .score-layout-menu .score-layout-fields{left:auto;right:0}
+#editQuickBar .score-layout-fields label,
+#compactPerformanceBar .score-layout-fields label{display:grid;gap:4px}
+#songMain #sheet[data-lyric-frame="row"] .word .bar-lyric-input{
+ background:transparent!important;color:inherit!important;border:0!important;border-radius:0;
+}
+#songMain #sheet[data-lyric-frame="row"] .word .bar-lyric-input:focus{outline-offset:-2px}
+@media(max-width:700px){
+ body.focus-performance #songMain{touch-action:pan-x pan-y}
+ #mobileViewSettings .score-layout-menu,
+ body.focus-performance #mobileViewSettings #mobileEditMode{grid-column:span 2}
+ #mobileViewSettings .score-layout-menu[open]{grid-column:1/-1}
+ body.focus-performance #mobileViewSettings #mobileEditMode{
+  color:#fff;background:#28516b;border:1px solid #79a8c5;white-space:nowrap!important;
+ }
+}
+@media(max-width:600px){
+ body[data-ui-mode="edit"] header > .mode-tabs{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch!important;
+ }
+ body[data-ui-mode="edit"] header > .mode-tabs button{
+  width:100%;min-width:0;min-height:44px;white-space:nowrap!important;
+  font-size:13px!important;padding:7px 5px!important;
+ }
+}
+</style>
 </head><body>
 <header><h1>🎸 <span id="currentSongTitle">弾き語りノート</span> <span class="small">Ver.108 UI調整</span></h1>
 <nav class="mode-tabs" aria-label="操作モード"><button type="button" class="mode-tab selected" data-mode="performance" onclick="setUiMode('performance')">🎤 弾き語り</button><button type="button" class="mode-tab" data-mode="edit" onclick="setUiMode('edit')">✍ 歌詞・コード入力</button><button type="button" id="myChordCreatorButton" class="mode-tab" onclick="openMyChordCreator()" title="コード名を入力してオリジナル運指を作成・編集">🎸 マイコード作成</button><button id="backToLibrary101" type="button" onclick="returnToLibrary101()">← マイ楽曲に戻る</button></nav>
@@ -1442,6 +1530,7 @@ header>.mode-tabs #backToLibrary101{flex:0 0 auto!important}
  <label class="eq-bpm">BPM <input type="number" id="editQuickBpm" min="30" max="240" value="100" onchange="changeBpmFrom(this)"></label>
  <span id="editQuickHistory"></span>
  <button type="button" id="chatImportLaunch" onclick="chatImportOpen()">💬 ChatGPTから取り込む</button> <button type="button" onclick="chatImportEditCurrentSong()">▦ 表形式で編集</button> <button type="button" id="lyricsMemoQuickButton" onclick="toggleLyricsMemo(true)">📝 歌詞メモ帳</button>
+ <details class="score-layout-menu"><summary>⚙ 表示設定</summary><div data-score-layout-menu></div></details>
  <details id="editMenu" class="edit-menu"><summary>☰ メニュー</summary>
   <div class="edit-menu-content">
    
@@ -1451,7 +1540,7 @@ header>.mode-tabs #backToLibrary101{flex:0 0 auto!important}
    <details class="edit-category"><summary>🎸 コード編集</summary><div id="eqChords"></div></details>
    <details class="edit-category"><summary>🎹 MIDI・DAW</summary><div id="eqDaw"></div></details>
    <details class="edit-category"><summary>✂ 小節の整理</summary><div id="eqBars"></div></details>
-   <details class="edit-category"><summary>⚙ 表示設定</summary><div id="eqDisplay"></div></details>
+   <details class="edit-category"><summary>⚙ 表示設定</summary><div id="eqDisplay"><div data-score-layout-menu></div></div></details>
    <details class="edit-category"><summary>♩ 拍子・セクション</summary><div id="eqSections"></div></details>
   </div>
  </details>
@@ -1465,17 +1554,19 @@ header>.mode-tabs #backToLibrary101{flex:0 0 auto!important}
 <div id="focusControls" aria-label="演奏用操作">
  <div id="compactPerformanceBar" role="group" aria-label="演奏の基本操作">
   <button type="button" class="primary" id="compactPlay" onclick="togglePlay()">▶ 再生</button>
+  <button type="button" id="compactSeek" onclick="toggleFocusSeekMode(event)" aria-pressed="false">🎯 開始位置を選択</button>
   <button type="button" onclick="stop();stopWholeSongPreview();setPosition(0);scrollToPlayingBar(0)">↩ 曲頭</button>
   <div class="compact-control clear-adjust tempo-adjust" role="group" aria-label="テンポ調整"><span class="adjust-title">テンポ <small>BPM</small></span><button type="button" aria-label="テンポを1 BPM遅くする" title="テンポを1 BPM遅くする" onclick="adjustCompactBpm(-1)">− <span>遅く</span></button><strong id="compactBpmValue" aria-label="現在のBPM">80</strong><button type="button" aria-label="テンポを1 BPM速くする" title="テンポを1 BPM速くする" onclick="adjustCompactBpm(1)">＋ <span>速く</span></button></div>
   <div class="compact-control clear-adjust key-adjust" role="group" aria-label="キーの移調"><span class="adjust-title">キー <small>移調</small></span><button type="button" aria-label="キーを半音下げる" title="キーを半音下げる" onclick="transposeBy(-1)">− <span>半音</span></button><strong id="compactTransposeValue" aria-label="移調量（半音）">0</strong><button type="button" aria-label="キーを半音上げる" title="キーを半音上げる" onclick="transposeBy(1)">＋ <span>半音</span></button><button type="button" class="original-key-button" aria-label="移調を解除して原曲キーに戻す" title="移調量を0に戻す" onclick="resetToOriginalKey()">↺ 原曲</button></div>
-  <details id="compactMoreSettings"><summary aria-label="演奏の各種設定を開く">⚙ メニュー <span class="menu-caret">▾</span></summary><div class="compact-settings-inner"><div class="performance-menu-close-row"><button type="button" class="performance-menu-close-button" aria-label="設定メニューを閉じる" onclick="document.getElementById('compactMoreSettings').open=false">✕ メニューを閉じる</button></div><details class="performance-menu-section"><summary>🖥 表示・背景</summary><div class="performance-menu-content"><div id="performanceDisplaySlot"></div><div id="focusViewTools"><label>表示 <select id="focusSheetView" onchange="setSheetView(this.value)"><option value="normal">通常</option><option value="compact">コンパクト</option><option value="chords">コード譜のみ</option></select></label><span>倍率</span><button type="button" onclick="changeAppScale(-10)">−</button><strong id="focusScaleValue">100%</strong><button type="button" onclick="changeAppScale(10)">＋</button><button type="button" onclick="setAppScale(100)">標準</button><label>BPM <input type="number" id="focusBpm" min="30" max="240" value="80" onchange="changeBpmFrom(this)"></label></div></div></details><details class="performance-menu-section"><summary>🔁 ループ範囲</summary><div class="performance-menu-content"><div class="control-group focus-play-group"><span class="group-label">ループ範囲の設定</span><button onclick="setLoopPoint('start')">🔁 開始点</button><button onclick="setLoopPoint('end')">終了点</button><button id="focusLoopBtn" onclick="toggleLoopRange()">ループOFF</button><span id="focusLoopStatus" class="song-audition-status"></span><div class="loop-manual-range" role="group" aria-label="ループ範囲を小節番号で指定"><label>開始小節 <input id="focusLoopStartNumber" type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="ループ開始小節" onchange="setLoopRangeNumber('start',this.value)" onkeydown="if(event.key==='Enter'){this.blur()}"></label><span aria-hidden="true">〜</span><label>終了小節 <input id="focusLoopEndNumber" type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="ループ終了小節" onchange="setLoopRangeNumber('end',this.value)" onkeydown="if(event.key==='Enter'){this.blur()}"></label><span id="focusLoopRangeHint">小節を選択して「開始点」「終了点」でも指定できます</span></div></div></div></details><details class="performance-menu-section"><summary>🎵 演奏・クリック設定</summary><div class="performance-menu-content"><div class="control-group"><span class="group-label">表示・演奏設定</span><label>クリックモード <select id="focusClickMode" onchange="setClickMode(this.value)"><option value="count">A：カウントのみ</option><option value="continuous">B：クリック継続</option></select></label><label class="count-in-setting">開始カウント <select id="focusCountInBars" aria-label="演奏開始前のカウント小節数" onchange="setCountInBars(this.value)"><option value="0">なし</option><option value="1">1小節</option><option value="2">2小節</option><option value="3">3小節</option><option value="4">4小節</option></select></label><span id="focusCountInStatus" aria-live="polite"></span><button onclick="toggleScroll()" id="focusScroll">自動スクロールON</button><button id="focusClickBtn" type="button" onclick="toggleClickTrack()" aria-pressed="false">♩ クリックOFF</button><span id="focusSizeGroup" role="group" aria-label="演奏画面の文字サイズ"><span>文字</span><button type="button" data-size="small" onclick="setFocusSize('small')" aria-pressed="false">小</button><button type="button" data-size="medium" onclick="setFocusSize('medium')" aria-pressed="true">中</button><button type="button" data-size="large" onclick="setFocusSize('large')" aria-pressed="false">大</button></span><button type="button" id="focusFingeringBtn" onclick="toggleFocusFingering()" aria-pressed="true">🎸 運指確認ON（コードをタップ）</button><button type="button" id="focusBeatBoxesBtn" onclick="toggleFocusBeatBoxes()" aria-pressed="false">拍ボックスを隠す</button><button type="button" id="focusSeekModeBtn" onclick="toggleFocusSeekMode(event)" aria-pressed="false">🎯 開始位置を選択</button><button type="button" id="focusLibraryReturn" onclick="event.stopPropagation();returnToLibrary101()">← マイ楽曲へ戻る</button></div></div></details></div></details>
+  <details class="score-layout-menu"><summary>⚙ 表示設定</summary><div data-score-layout-menu></div></details>
+  <details id="compactMoreSettings"><summary aria-label="演奏の各種設定を開く">⚙ メニュー <span class="menu-caret">▾</span></summary><div class="compact-settings-inner"><div class="performance-menu-close-row"><button type="button" class="performance-menu-close-button" aria-label="設定メニューを閉じる" onclick="document.getElementById('compactMoreSettings').open=false">✕ メニューを閉じる</button></div><details class="performance-menu-section"><summary>🖥 表示・背景</summary><div class="performance-menu-content"><div id="performanceDisplaySlot"></div><div data-score-layout-menu></div><div id="focusViewTools"><label>表示 <select id="focusSheetView" onchange="setSheetView(this.value)"><option value="normal">通常</option><option value="compact">コンパクト</option><option value="chords">コード譜のみ</option></select></label><span>倍率</span><button type="button" onclick="changeAppScale(-10)">−</button><strong id="focusScaleValue">100%</strong><button type="button" onclick="changeAppScale(10)">＋</button><button type="button" onclick="setAppScale(100)">標準</button><label>BPM <input type="number" id="focusBpm" min="30" max="240" value="80" onchange="changeBpmFrom(this)"></label></div></div></details><details class="performance-menu-section"><summary>🔁 ループ範囲</summary><div class="performance-menu-content"><div class="control-group focus-play-group"><span class="group-label">ループ範囲の設定</span><button onclick="setLoopPoint('start')">🔁 開始点</button><button onclick="setLoopPoint('end')">終了点</button><button id="focusLoopBtn" onclick="toggleLoopRange()">ループOFF</button><span id="focusLoopStatus" class="song-audition-status"></span><div class="loop-manual-range" role="group" aria-label="ループ範囲を小節番号で指定"><label>開始小節 <input id="focusLoopStartNumber" type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="ループ開始小節" onchange="setLoopRangeNumber('start',this.value)" onkeydown="if(event.key==='Enter'){this.blur()}"></label><span aria-hidden="true">〜</span><label>終了小節 <input id="focusLoopEndNumber" type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="ループ終了小節" onchange="setLoopRangeNumber('end',this.value)" onkeydown="if(event.key==='Enter'){this.blur()}"></label><span id="focusLoopRangeHint">小節を選択して「開始点」「終了点」でも指定できます</span></div></div></div></details><details class="performance-menu-section"><summary>🎵 演奏・クリック設定</summary><div class="performance-menu-content"><div class="control-group"><span class="group-label">表示・演奏設定</span><label>クリックモード <select id="focusClickMode" onchange="setClickMode(this.value)"><option value="count">A：カウントのみ</option><option value="continuous">B：クリック継続</option></select></label><label class="count-in-setting">開始カウント <select id="focusCountInBars" aria-label="演奏開始前のカウント小節数" onchange="setCountInBars(this.value)"><option value="0">なし</option><option value="1">1小節</option><option value="2">2小節</option><option value="3">3小節</option><option value="4">4小節</option></select></label><span id="focusCountInStatus" aria-live="polite"></span><button onclick="toggleScroll()" id="focusScroll">自動スクロールON</button><button id="focusClickBtn" type="button" onclick="toggleClickTrack()" aria-pressed="false">♩ クリックOFF</button><span id="focusSizeGroup" role="group" aria-label="演奏画面の文字サイズ"><span>文字</span><button type="button" data-size="small" onclick="setFocusSize('small')" aria-pressed="false">小</button><button type="button" data-size="medium" onclick="setFocusSize('medium')" aria-pressed="true">中</button><button type="button" data-size="large" onclick="setFocusSize('large')" aria-pressed="false">大</button></span><button type="button" id="focusFingeringBtn" onclick="toggleFocusFingering()" aria-pressed="true">🎸 運指確認ON（コードをタップ）</button><button type="button" id="focusBeatBoxesBtn" onclick="toggleFocusBeatBoxes()" aria-pressed="false">拍ボックスを隠す</button><button type="button" id="focusSeekModeBtn" onclick="toggleFocusSeekMode(event)" aria-pressed="false">🎯 開始位置を選択</button><button type="button" id="focusLibraryReturn" onclick="event.stopPropagation();returnToLibrary101()">← マイ楽曲へ戻る</button></div></div></details></div></details>
   <div id="performanceToolbarInfo" aria-label="演奏位置と操作案内"></div>
   <div id="focusQuickView"><span class="notebook-view-tools" role="group" aria-label="演奏画面の表示設定"><span class="performance-scale-controls"><span>画面倍率</span><button type="button" id="performanceScaleMinus" onclick="event.stopPropagation();changeAppScale(-10)" aria-label="表示を10%縮小">−</button><strong id="performanceScaleValue" aria-live="polite">100%</strong><button type="button" id="performanceScalePlus" onclick="event.stopPropagation();changeAppScale(10)" aria-label="表示を10%拡大">＋</button><button type="button" onclick="event.stopPropagation();setAppScale(100)" title="倍率を標準に戻す">標準</button></span><button type="button" id="performanceNotebookToggle" onclick="event.stopPropagation();togglePerformanceNotebook()" aria-pressed="false">📓 ノート背景 OFF</button></span><label>表示 <select id="focusQuickSelect" onchange="setSheetView(this.value)"><option value="normal">通常（詳細）</option><option value="compact">コンパクト</option><option value="chords">コードのみ</option></select></label><span class="focus-mode-switch" role="group" aria-label="画面切り替え"><button type="button" class="mode-tab selected" data-mode="performance" onclick="event.stopPropagation();setUiMode('performance')">🎤 演奏</button><button type="button" class="mode-tab" data-mode="edit" onclick="event.stopPropagation();setUiMode('edit')">✍ 歌詞・コード入力</button></span><button type="button" onclick="event.stopPropagation();returnToLibrary101()">← マイ楽曲に戻る</button></div>
  </div>
 </div><div class="focus-tip">小節をタップして再生位置を選べます。コード音の試聴はDAWタブから操作できます。</div>
 <div class="status" id="status">停止中</div><div class="progress"><div id="progress"></div></div></header>
 <div style="background:#1d3b4c;color:#d8f3ff;padding:7px 14px;font-size:12px">運指図は標準チューニングの構成音から生成した候補です。指番号・セーハは推測表示しません。演奏前に押さえやすさを確認してください。</div>
-<section id="libraryView" style="display:none;padding:18px;max-width:950px;margin:auto"><div class="library-title-row"><h2>♫ マイ楽曲</h2><label class="theme-switcher" for="themeModeLibrary">画面の色 <select id="themeModeLibrary" aria-label="画面の配色" onchange="setAppTheme(this.value)"><option value="dark">☾ ダーク</option><option value="light">☀ ライト</option><option value="auto">◐ 自動（端末設定）</option></select></label></div><p style="color:#bdd1e0">この端末に保存した曲を開けます。編集内容は自動保存されます。</p><button class="primary" onclick="createNewSong()">＋ 新しい曲を作成</button> <button onclick="toggleTrashView()" id="trashViewBtn">🗑 ゴミ箱</button> <button onclick="importLegacySong()">旧バージョンの曲を取り込む</button> <button onclick="exportSongLibrary()">⬇ 全曲バックアップ</button> <button onclick="document.getElementById('songRestoreFile').click()">⬆ バックアップから復元</button><input id="songRestoreFile" type="file" accept=".json,application/json" style="display:none" onchange="restoreSongLibrary(event)"><div style="margin:15px 0;display:flex;gap:8px;flex-wrap:wrap"><input id="librarySearch" placeholder="曲名・アーティスト名で検索" oninput="renderLibrary()" style="min-width:220px;padding:12px;flex:1"><select id="librarySort" onchange="renderLibrary()" style="padding:12px"><option value="updated">更新が新しい順</option><option value="title">曲名順</option></select></div><div id="librarySongs"></div><p id="libraryMessage" style="color:#ffd36b"></p></section><div id="v100Hud" aria-live="off"><div><div id="v100Measure">第1小節</div><div id="v100BeatDots" aria-label="拍位置"></div><small id="v100State">タッチで一時停止</small></div><div id="mobileViewSettings"><button type="button" id="mobileNotebookToggle" onclick="event.stopPropagation();togglePerformanceNotebook()" aria-pressed="false">📓 ノート OFF</button><select id="mobileSheetView" aria-label="表示モード" onchange="setSheetView(this.value)"><option value="normal">通常</option><option value="compact">コンパクト</option><option value="chords">コードのみ</option></select><button type="button" onclick="event.stopPropagation();changeAppScale(-10)">− 縮小</button><button type="button" onclick="event.stopPropagation();changeAppScale(10)">＋ 拡大</button><label>BPM <input id="mobileBpm" type="number" min="30" max="240" value="80" onchange="changeBpmFrom(this)" onclick="event.stopPropagation()"></label></div><div id="v100Transport"><button type="button" id="v101MobileSeek" onclick="toggleFocusSeekMode(event)" aria-pressed="false">🎯 開始位置を選択</button><button type="button" id="v100Restart" onclick="event.stopPropagation();restartFromBeginning()">↩ 最初から</button><button type="button" id="v100Resume" onclick="event.stopPropagation();resumeFromHere()">▶ ここから</button></div><button id="v101Library" type="button" onclick="event.stopPropagation();returnToLibrary101()">← マイ楽曲</button></div><main id="songMain"><p class="notice">コードと歌詞を小節ごとに上下表示。▶再生でBPMに合わせてハイライトとスクロールが進みます。<b>音源再生はありません。</b> コードの拍・歌詞の小節割りは仮配置です。編集ONではコード名をタップしてコードを変更できます。運指図をタップすると運指の選択・自作・保存ができます。最下部の「＋ 最終小節の後に追加」から続きを書き足せます。編集ONでは各小節の歌詞欄に直接入力できます。コードは各拍のボックスをタップして設定します。編集ONのときはコードや歌詞をタップして変更できます。編集OFFではコードをタップするとその拍から再生位置を指定できます。</p><section class="copy-panel" style="margin:12px 0"><h3>🎼 基本拍子（Ver.70）</h3><div class="meter-tools"><label>拍子 <select id="baseMeter" onchange="setBaseMeter(this.value)"><option>4/4</option><option>3/4</option><option>2/4</option><option>6/8</option><option>5/4</option><option>7/8</option></select></label><span class="help">途中の変更は各小節の「拍子変更」で設定。変更した小節から次の変更まで有効です。</span></div></section><section class="copy-panel" id="sectionMarkerPanel"><h3>🎵 セクション区切り（Ver.113）</h3><p class="help">任意の小節からIntro・Verse・Chorusなどを設定すると、その小節から新しい行に表示します。コード・歌詞・拍位置は変更しません。設定しない場合は従来の区切りを表示します。</p><div class="fields" style="display:flex;flex-wrap:wrap;gap:8px;align-items:end"><label>開始小節 <input id="markerBar" type="number" min="1" value="1" style="width:85px"></label><label>セクション名 <input id="markerName" list="sectionNames" placeholder="Chorus" maxlength="60" style="width:170px"></label><datalist id="sectionNames"><option value="Intro"><option value="Verse 1"><option value="Verse 2"><option value="Pre-Chorus"><option value="Chorus"><option value="Bridge"><option value="Interlude"><option value="Outro"></datalist><button type="button" onclick="setSectionMarker()">この小節から区切る</button></div><div id="sectionMarkerList" class="help" style="margin-top:10px"></div></section><div class="lyrics-workspace"><div class="measure-add-toolbar" role="group" aria-label="小節の追加"><label class="measure-insert-label">指定小節 <input id="insertMeasureNumber" type="number" min="1" value="1" inputmode="numeric" aria-label="挿入位置の小節番号"></label><button type="button" class="measure-add-main" onclick="insertMeasureAt(false)">＋ 指定小節の前に追加</button><button type="button" class="measure-add-main" onclick="insertMeasureAt(true)">＋ 指定小節の後に追加</button><button type="button" onclick="appendBar()">＋ 最後に追加</button><span>例：1を指定して「後に追加」→ 2小節目に空白を挿入</span></div><div id="sheet" data-notebook-title="弾き語りノート"></div><aside class="lyrics-memo" id="lyricsMemoPanel" aria-label="歌詞メモ帳"><h3>📝 歌詞メモ帳（Ver.113）</h3><p class="help">歌詞をまとめて貼り付け、必要な部分を選択してコピーできます。小節の歌詞欄へ貼り付けてください。</p><textarea id="lyricsMemoText" spellcheck="false" placeholder="ここに歌詞全体を貼り付けます" oninput="updateLyricsMemo()"></textarea><div class="lyrics-memo-actions"><button type="button" onclick="copyLyricsMemoSelection()">選択部分をコピー</button><button type="button" onclick="copyLyricsMemoAll()">全文コピー</button><button type="button" class="memo-close" onclick="toggleLyricsMemo(false)">閉じる</button></div><button id="chatImportSeparateNotes" type="button" onclick="chatImportSeparateNotes()" hidden>確認事項を歌詞から分ける</button><details id="chatImportSongNotesPanel" hidden><summary>取り込み時の確認事項（歌詞とは別）</summary><div id="chatImportSongNotes" style="white-space:pre-wrap;font-size:12px;line-height:1.6;max-height:220px;overflow:auto"></div></details><p class="lyrics-memo-status" id="lyricsMemoStatus" role="status">楽曲ごとに自動保存します。</p></aside></div><section class="copy-panel" id="chatImportPanel" hidden>
+<section id="libraryView" style="display:none;padding:18px;max-width:950px;margin:auto"><div class="library-title-row"><h2>♫ マイ楽曲</h2><label class="theme-switcher" for="themeModeLibrary">画面の色 <select id="themeModeLibrary" aria-label="画面の配色" onchange="setAppTheme(this.value)"><option value="dark">☾ ダーク</option><option value="light">☀ ライト</option><option value="auto">◐ 自動（端末設定）</option></select></label></div><p style="color:#bdd1e0">この端末に保存した曲を開けます。編集内容は自動保存されます。</p><button class="primary" onclick="createNewSong()">＋ 新しい曲を作成</button> <button onclick="toggleTrashView()" id="trashViewBtn">🗑 ゴミ箱</button> <button onclick="importLegacySong()">旧バージョンの曲を取り込む</button> <button onclick="exportSongLibrary()">⬇ 全曲バックアップ</button> <button onclick="document.getElementById('songRestoreFile').click()">⬆ バックアップから復元</button><input id="songRestoreFile" type="file" accept=".json,application/json" style="display:none" onchange="restoreSongLibrary(event)"><div style="margin:15px 0;display:flex;gap:8px;flex-wrap:wrap"><input id="librarySearch" placeholder="曲名・アーティスト名で検索" oninput="renderLibrary()" style="min-width:220px;padding:12px;flex:1"><select id="librarySort" onchange="renderLibrary()" style="padding:12px"><option value="updated">更新が新しい順</option><option value="title">曲名順</option></select></div><div id="librarySongs"></div><p id="libraryMessage" style="color:#ffd36b"></p></section><div id="v100Hud" aria-live="off"><div><div id="v100Measure">第1小節</div><div id="v100BeatDots" aria-label="拍位置"></div><small id="v100State">タッチで一時停止</small></div><div id="mobileViewSettings"><button type="button" id="mobileNotebookToggle" onclick="event.stopPropagation();togglePerformanceNotebook()" aria-pressed="false">📓 ノート OFF</button><select id="mobileSheetView" aria-label="表示モード" onchange="setSheetView(this.value)"><option value="normal">通常</option><option value="compact">コンパクト</option><option value="chords">コードのみ</option></select><button type="button" onclick="event.stopPropagation();changeAppScale(-10)">− 縮小</button><button type="button" onclick="event.stopPropagation();changeAppScale(10)">＋ 拡大</button><label>BPM <input id="mobileBpm" type="number" min="30" max="240" value="80" onchange="changeBpmFrom(this)" onclick="event.stopPropagation()"></label><button type="button" class="primary" id="mobilePlaybackToggle" onclick="togglePlay()">▶ 再生</button><details class="score-layout-menu"><summary>⚙ 表示設定</summary><div data-score-layout-menu></div></details><button type="button" id="mobileEditMode" class="mode-tab" data-mode="edit" onclick="setUiMode('edit')">✍ 歌詞・コード入力</button></div><div id="v100Transport"><button type="button" id="v101MobileSeek" onclick="toggleFocusSeekMode(event)" aria-pressed="false">🎯 開始位置を選択</button><button type="button" id="v100Restart" onclick="event.stopPropagation();restartFromBeginning()">↩ 最初から</button><button type="button" id="v100Resume" onclick="event.stopPropagation();resumeFromHere()">▶ ここから</button></div><button id="v101Library" type="button" onclick="event.stopPropagation();returnToLibrary101()">← マイ楽曲</button></div><main id="songMain"><p class="notice">コードと歌詞を小節ごとに上下表示。▶再生でBPMに合わせてハイライトとスクロールが進みます。<b>音源再生はありません。</b> コードの拍・歌詞の小節割りは仮配置です。編集ONではコード名をタップしてコードを変更できます。運指図をタップすると運指の選択・自作・保存ができます。最下部の「＋ 最終小節の後に追加」から続きを書き足せます。編集ONでは各小節の歌詞欄に直接入力できます。コードは各拍のボックスをタップして設定します。編集ONのときはコードや歌詞をタップして変更できます。編集OFFではコードをタップするとその拍から再生位置を指定できます。</p><section class="copy-panel" style="margin:12px 0"><h3>🎼 基本拍子（Ver.70）</h3><div class="meter-tools"><label>拍子 <select id="baseMeter" onchange="setBaseMeter(this.value)"><option>4/4</option><option>3/4</option><option>2/4</option><option>6/8</option><option>5/4</option><option>7/8</option></select></label><span class="help">途中の変更は各小節の「拍子変更」で設定。変更した小節から次の変更まで有効です。</span></div></section><section class="copy-panel" id="sectionMarkerPanel"><h3>🎵 セクション区切り（Ver.113）</h3><p class="help">任意の小節からIntro・Verse・Chorusなどを設定すると、その小節から新しい行に表示します。コード・歌詞・拍位置は変更しません。設定しない場合は従来の区切りを表示します。</p><div class="fields" style="display:flex;flex-wrap:wrap;gap:8px;align-items:end"><label>開始小節 <input id="markerBar" type="number" min="1" value="1" style="width:85px"></label><label>セクション名 <input id="markerName" list="sectionNames" placeholder="Chorus" maxlength="60" style="width:170px"></label><datalist id="sectionNames"><option value="Intro"><option value="Verse 1"><option value="Verse 2"><option value="Pre-Chorus"><option value="Chorus"><option value="Bridge"><option value="Interlude"><option value="Outro"></datalist><button type="button" onclick="setSectionMarker()">この小節から区切る</button></div><div id="sectionMarkerList" class="help" style="margin-top:10px"></div></section><div class="lyrics-workspace"><div class="measure-add-toolbar" role="group" aria-label="小節の追加"><label class="measure-insert-label">指定小節 <input id="insertMeasureNumber" type="number" min="1" value="1" inputmode="numeric" aria-label="挿入位置の小節番号"></label><button type="button" class="measure-add-main" onclick="insertMeasureAt(false)">＋ 指定小節の前に追加</button><button type="button" class="measure-add-main" onclick="insertMeasureAt(true)">＋ 指定小節の後に追加</button><button type="button" onclick="appendBar()">＋ 最後に追加</button><span>例：1を指定して「後に追加」→ 2小節目に空白を挿入</span></div><div id="sheet" data-notebook-title="弾き語りノート"></div><aside class="lyrics-memo" id="lyricsMemoPanel" aria-label="歌詞メモ帳"><h3>📝 歌詞メモ帳（Ver.113）</h3><p class="help">歌詞をまとめて貼り付け、必要な部分を選択してコピーできます。小節の歌詞欄へ貼り付けてください。</p><textarea id="lyricsMemoText" spellcheck="false" placeholder="ここに歌詞全体を貼り付けます" oninput="updateLyricsMemo()"></textarea><div class="lyrics-memo-actions"><button type="button" onclick="copyLyricsMemoSelection()">選択部分をコピー</button><button type="button" onclick="copyLyricsMemoAll()">全文コピー</button><button type="button" class="memo-close" onclick="toggleLyricsMemo(false)">閉じる</button></div><button id="chatImportSeparateNotes" type="button" onclick="chatImportSeparateNotes()" hidden>確認事項を歌詞から分ける</button><details id="chatImportSongNotesPanel" hidden><summary>取り込み時の確認事項（歌詞とは別）</summary><div id="chatImportSongNotes" style="white-space:pre-wrap;font-size:12px;line-height:1.6;max-height:220px;overflow:auto"></div></details><p class="lyrics-memo-status" id="lyricsMemoStatus" role="status">楽曲ごとに自動保存します。</p></aside></div><section class="copy-panel" id="chatImportPanel" hidden>
 <div class="chat-import-heading"><div><h3>💬 ChatGPTでコード・歌詞を作る</h3><p>画像をChatGPTへ送って、できたデータを下書きとして取り込みます。取り込んだ後は自由に編集できます。</p></div><button type="button" onclick="chatImportClose()">閉じる</button></div>
 <aside class="chat-import-notice"><strong>先に1曲分の画像をまとめてから、最後に手動で仕上げてください。</strong><p>続きの画像は同じChatGPTのチャットに送り、「前の分とつなげて、1曲分の取込データにしてください」と伝えます。すべての画像がそろってから、手順2で取り込んでください。</p><p>後から作り直したデータは別の新しい曲になります。アプリで手動修正した内容は、そのデータへ自動で引き継がれません。</p></aside>
 <div class="chat-import-layout" style="margin:14px 0;padding:14px;border:1px solid #62869b;border-radius:10px;background:#122f43">
@@ -2297,8 +2388,9 @@ function setLoopRangeNumber(which,raw){
 function toggleLoopRange(){loopRangeEnabled=!loopRangeEnabled;updateLoopControls()}
 function setPosition(p){cancelCountIn();clickLastStandardBeat=-1;clearBeatGuide();position=Math.max(0,Math.min(totalBeats-0.001,p));anchorPosition=position;anchorTime=performance.now();updateHighlight(true)}
 function seekRelative(beats){setPosition(position+beats)}
-// Ver.114: two-measure count-in, independent of song position.
+// Count-ins use the meter of the measure where playback will begin.
 let countInActive=false,countInFrame=0,countInStart=0,countInLastBeat=-1,hasStartedPlayback=false;
+let cueMeasureStart=false;
 const countInBarsStorageKey='hiki_count_in_bars_v101';
 let countInBars=(()=>{try{const saved=localStorage.getItem(countInBarsStorageKey);return saved===null?2:Math.max(0,Math.min(4,Math.round(Number(saved)||0)))}catch{return 2}})();
 function syncCountInBars(){for(const id of ['countInBars','focusCountInBars']){const el=document.getElementById(id);if(el)el.value=String(countInBars)}}
@@ -2309,29 +2401,38 @@ function syncClickMode(){const mode=data.clickMode==='count'?'count':'continuous
 function setClickMode(mode){data.clickMode=mode==='count'?'count':'continuous';persist();syncClickMode()}
 function showCountIn(message){for(const id of ['countInStatus','focusCountInStatus']){const el=document.getElementById(id);if(el)el.textContent=message}}
 function cancelCountIn(){countInActive=false;cancelAnimationFrame(countInFrame);countInLastBeat=-1;showCountIn('')}
-function startCountIn(){
+function startCountIn(bars=countInBars){
  cancelCountIn();countInActive=true;countInStart=performance.now();clickAudio();
  const meter=meterAt(Math.floor(position/4)).split('/');const beats=Math.max(1,Number(meter[0])||4);
  const denominator=Math.max(1,Number(meter[1])||4);const interval=60000/tempo()*4/denominator;
- function frame(now){if(!countInActive)return;const beat=Math.floor((now-countInStart)/interval);if(beat>=beats*countInBars){cancelCountIn();hasStartedPlayback=true;anchorPosition=position;anchorTime=performance.now();playing=true;tick();updateControls();return}
- if(beat!==countInLastBeat){countInLastBeat=beat;soundClick(beat%beats===0);showCountIn('カウント '+(Math.floor(beat/beats)+1)+'/'+countInBars+'小節　'+(beat%beats+1)+'拍目');updateV100Hud()}
+ function frame(now){if(!countInActive)return;const beat=Math.floor((now-countInStart)/interval);if(beat>=beats*bars){cancelCountIn();cueMeasureStart=false;hasStartedPlayback=true;anchorPosition=position;anchorTime=performance.now();playing=true;tick();updateControls();return}
+ if(beat!==countInLastBeat){countInLastBeat=beat;soundClick(beat%beats===0);showCountIn('カウント '+(Math.floor(beat/beats)+1)+'/'+bars+'小節　'+(beat%beats+1)+'拍目');updateV100Hud()}
  countInFrame=requestAnimationFrame(frame)}
  countInFrame=requestAnimationFrame(frame);updateControls();
 }
 function togglePlay(){closeFocusFingering();stopWholeSongPreview();clickLastStandardBeat=-1;
  if(countInActive){cancelCountIn();updateControls();return}
- if(playing){position=nowPosition();playing=false;cancelAnimationFrame(raf);clearBeatGuide()}
+ if(playing){position=Math.min(nowPosition(),Math.max(0,totalBeats-0.001));
+ cueMeasureStart=document.body.classList.contains('focus-performance');
+ playing=false;cancelAnimationFrame(raf);clearBeatGuide();updateHighlight(false)}
  else{if(loopRangeEnabled){const {start,end}=loopBounds();if(position<start*4||position>=(end+1)*4)position=start*4}else if(position>=totalBeats-0.01)position=0;
+ if(cueMeasureStart||(document.body.classList.contains('focus-performance')&&position>0)){
+  cueMeasureStart=true;
+  setPosition(Math.floor(position/4)*4);
+  startCountIn(1);
+  return;
+ }
  if(!hasStartedPlayback && countInBars>0){startCountIn();return}
  anchorPosition=position;anchorTime=performance.now();playing=true;tick()}
  updateControls()}
 
-// Ver.100 fix9: restarting from the beginning gives two full measures of click-only count-in.
-// Keep the existing meter-aware count-in engine and resume-from-here behavior intact.
+// The explicit restart button uses the configured count-in from the song beginning.
 function restartFromBeginning(){
+ cancelFocusSeekMode();
  cancelCountIn();
  if(playing){playing=false;cancelAnimationFrame(raf)}
  hasStartedPlayback=false;
+ cueMeasureStart=false;
  position=0;anchorPosition=0;anchorTime=performance.now();
  clickLastStandardBeat=-1;clearBeatGuide();lastBar=-1;lastBeat=-1;
  updateHighlight(false);
@@ -2341,12 +2442,10 @@ function restartFromBeginning(){
 }
 function resumeFromHere(){
  if(playing||countInActive)return;
- if(focusSeekTarget101!==null){setPosition(focusSeekTarget101);focusSeekTarget101=null;}
- // Explicit transport buttons start immediately; screen tap retains its original count-in behavior.
- hasStartedPlayback=true;togglePlay();
+ cueMeasureStart=true;togglePlay();
 }
 function pausePlayback(){if(countInActive){cancelCountIn();updateControls()}else if(playing)togglePlay()}
-function stop(){cancelCountIn();hasStartedPlayback=false;closeFocusFingering();stopWholeSongPreview();clickLastStandardBeat=-1;playing=false;cancelAnimationFrame(raf);position=0;clearBeatGuide();updateHighlight(false);updateControls()}
+function stop(){cancelFocusSeekMode();cancelCountIn();cueMeasureStart=false;hasStartedPlayback=false;closeFocusFingering();stopWholeSongPreview();clickLastStandardBeat=-1;playing=false;cancelAnimationFrame(raf);position=0;clearBeatGuide();updateHighlight(false);updateControls()}
 function tick(){if(!playing)return;position=nowPosition();if(loopRangeEnabled){const {start,end}=loopBounds();if(position>=(end+1)*4){position=start*4;anchorPosition=position;anchorTime=performance.now();clickLastStandardBeat=-1;clearBeatGuide()}}if(position>=totalBeats){stop();return}updateHighlight(true);clickForStandardPosition();standardFingeringAt(position);raf=requestAnimationFrame(tick)}
 function changeBpm(){changeBpmFrom(document.getElementById('bpm'))}
 function tempoFromInput(){return Math.min(240,Math.max(30,Number(document.getElementById('bpm').value)||80))}
@@ -2413,7 +2512,7 @@ function toggleFocusPerformance(){closeFocusFingering();
   focusPreviousEditing=editing;
   editing=false;
   closeEdit();
- }else{editing=focusPreviousEditing;}
+ }else{cancelFocusSeekMode();editing=focusPreviousEditing;}
  document.body.classList.toggle('focus-performance',focusPerformanceActive);
  document.body.classList.toggle('performance-mode',!editing);
  const b=document.getElementById('editBtn');
@@ -3535,6 +3634,61 @@ function setSectionMarker(){
  if(!name){alert('セクション名を入力してください');return}
  if(!data.sectionMarkers)data.sectionMarkers={};data.sectionMarkers[bar-1]=name;persist();render();
 }
+const scoreLayoutKey='hiki_score_layout_v1';
+const scoreNarrowScreen=window.matchMedia('(max-width:700px)');
+const scoreColumnOptions=[2,3,4,8];
+let scoreLayout={};
+try{scoreLayout=JSON.parse(localStorage.getItem(scoreLayoutKey))||{}}catch{}
+function scoreColumns(){
+ if(scoreColumnOptions.includes(scoreLayout.columns))return scoreLayout.columns;
+ return /iPhone|iPod/.test(navigator.userAgent)||scoreNarrowScreen.matches?2:4;
+}
+function applyScoreLayout(){
+ const sheet=document.getElementById('sheet');
+ const columns=scoreColumns();
+ sheet.style.setProperty('--score-columns',columns);
+ sheet.style.setProperty('--score-min-column',columns>2?'106px':'0px');
+ sheet.dataset.lyricFrame=scoreLayout.frame==='row'?'row':'measure';
+ for(const section of sheet.children){
+  const rows=Array.from(section.querySelectorAll(':scope > .line'));
+  const measures=rows.flatMap(row=>Array.from(row.firstElementChild.children));
+  if(rows.every((row,index)=>row.classList.contains('score-row')&&
+    row.firstElementChild.childElementCount===Math.min(columns,measures.length-index*columns)))continue;
+  for(const row of rows)row.remove();
+  for(let start=0;start<measures.length;start+=columns){
+   const line=document.createElement('div');
+   line.className='line score-row';
+   const grid=document.createElement('div');
+   grid.className='bars';
+   grid.append(...measures.slice(start,start+columns));
+   line.append(grid);
+   section.append(line);
+  }
+ }
+ for(const field of document.querySelectorAll('[data-score-layout]')){
+  field.value=field.dataset.scoreLayout==='columns'?String(columns):sheet.dataset.lyricFrame;
+ }
+ requestAnimationFrame(fitFocusLyrics);
+}
+for(const menu of document.querySelectorAll('[data-score-layout-menu]')){
+ menu.className='score-layout-fields';
+ menu.innerHTML=`<label>1行の小節数 <select data-score-layout="columns">
+  ${scoreColumnOptions.map(count=>`<option value="${count}">${count}小節</option>`).join('')}
+ </select></label>
+ <label>歌詞の枠 <select data-score-layout="frame">
+  <option value="measure">小節ごとの枠</option>
+  <option value="row">区切りなしの1行共通枠</option>
+ </select></label>`;
+ menu.addEventListener('change',event=>{
+  const field=event.target;
+  if(field.dataset.scoreLayout==='columns')scoreLayout.columns=Number(field.value);
+  if(field.dataset.scoreLayout==='frame')scoreLayout.frame=field.value;
+  try{localStorage.setItem(scoreLayoutKey,JSON.stringify(scoreLayout))}catch{}
+  applyScoreLayout();
+ });
+}
+scoreNarrowScreen.addEventListener('change',applyScoreLayout);
+
 function applySectionMarkerLayout(){
  const entries=sectionMarkerEntries();renderSectionMarkerList();if(!entries.length)return;
  const root=document.getElementById('sheet');const holders=Array.from(root.querySelectorAll('.bar-wrap'));
@@ -3550,7 +3704,7 @@ function applySectionMarkerLayout(){
   grid.append(holder);count++;
  });
 }
-function render(){syncBpmInputs();if(wholeSongRunning)stopWholeSongPreview();/* Ver.95: normalize legacy one-bar chorus rows without changing bar order, chords, or lyrics. */if(data.chorus.some((row,i)=>i<data.chorus.length-1&&row.length!==4)){compactChorusRows();rebuildBars()}let root=document.getElementById('sheet');root.innerHTML='';let globalIndex=0;for(const [section,title] of [['intro','Intro'],['verse','Verse 1 ＋ Pre-Chorus'],['chorus','Chorus']]){let sec=document.createElement('section');sec.className='section';let h=document.createElement('h2');h.textContent=title;sec.append(h);let lines=section==='intro'?[data.intro]:data[section];lines.forEach((bars,li)=>{let line=document.createElement('div');line.className='line';let top=document.createElement('div');top.className='bars';let bottom=document.createElement('div');bottom.className='words';bars.forEach((bar,bi)=>{const barIndex=globalIndex++;let holder=document.createElement('div');holder.className='bar-wrap';let number=document.createElement('span');number.className='bar-number';number.textContent=String(barIndex+1);number.title='ここをクリックしてコード試聴の開始小節を選択';number.style.cursor='pointer';number.onclick=(ev)=>{ev.stopPropagation();if(document.body.dataset.uiMode==='daw')dawSelectPosition(barIndex);else selectWhiteSongBar(barIndex)};holder.append(number);if(barIndex===0||data.meterChanges[barIndex]){const marker=document.createElement('span');marker.className='meter-change';marker.textContent=meterAt(barIndex);holder.append(marker)}if(editing){const mb=document.createElement('button');mb.className='edit-lyric';mb.style.margin='3px 0';mb.textContent='拍子変更';mb.onclick=()=>changeMeter(barIndex);holder.append(mb)}let b=document.createElement('div');b.className='bar';b.id='bar-'+barIndex;bar.forEach((ch,beat)=>{let el=document.createElement('div');el.className='beat';el.id='beat-'+(barIndex*4+beat);const visibleChord=transposeChord(ch,data.transpose);const chordLabel=document.createElement('span');chordLabel.className='chord-name';chordLabel.textContent=visibleChord||String(beat+1);el.append(chordLabel);if(visibleChord){chordLabel.dataset.moveKey='b:'+barIndex+':'+beat;chordLabel.dataset.moveBar=String(barIndex);chordLabel.title='コードを変更する';chordLabel.onclick=(ev)=>{ev.stopPropagation();selectWhiteSongBar(barIndex);if(showFocusFingering(visibleChord))return;openEdit('chord',barIndex,beat)}};if(visibleChord){const diagram=makeDiagram(visibleChord);diagram.classList.add('fingering-entry');diagram.title='運指を選択・編集';diagram.addEventListener('click',ev=>{ev.stopPropagation();if(editing&&showDiagrams)openFingering(visibleChord);else openEdit('chord',barIndex,beat)});el.append(diagram)}el.onclick=(ev)=>{ev.stopPropagation();if(document.body.dataset.uiMode==='daw'){dawSelectPosition(barIndex);return}selectWhiteSongBar(barIndex);if(visibleChord&&showFocusFingering(visibleChord))return;openEdit('chord',barIndex,beat)};b.append(el)});b.onclick=()=>{if(document.body.dataset.uiMode==='daw')dawSelectPosition(barIndex);else selectWhiteSongBar(barIndex)};b.title='クリックしてこの小節を再生開始位置に選択';holder.append(b);
+function render(){syncBpmInputs();if(wholeSongRunning)stopWholeSongPreview();/* Ver.95: normalize legacy one-bar chorus rows without changing bar order, chords, or lyrics. */if(data.chorus.some((row,i)=>i<data.chorus.length-1&&row.length!==4)){compactChorusRows();rebuildBars()}let root=document.getElementById('sheet');root.innerHTML='';let globalIndex=0;for(const [section,title] of [['intro','Intro'],['verse','Verse 1 ＋ Pre-Chorus'],['chorus','Chorus']]){let sec=document.createElement('section');sec.className='section';let h=document.createElement('h2');h.textContent=title;sec.append(h);let lines=section==='intro'?[data.intro]:data[section];lines.forEach((bars,li)=>{let line=document.createElement('div');line.className='line';let top=document.createElement('div');top.className='bars';let bottom=document.createElement('div');bottom.className='words';bars.forEach((bar,bi)=>{const barIndex=globalIndex++;let holder=document.createElement('div');holder.className='bar-wrap';let number=document.createElement('span');number.className='bar-number';number.textContent=String(barIndex+1);number.title=focusPerformanceActive?'クリックして演奏開始小節を選択':'ここをクリックしてコード試聴の開始小節を選択';number.style.cursor='pointer';number.onclick=(ev)=>{ev.stopPropagation();if(focusPerformanceActive)chooseFocusStart101(barIndex);else if(document.body.dataset.uiMode==='daw')dawSelectPosition(barIndex);else selectWhiteSongBar(barIndex)};holder.append(number);if(barIndex===0||data.meterChanges[barIndex]){const marker=document.createElement('span');marker.className='meter-change';marker.textContent=meterAt(barIndex);holder.append(marker)}if(editing){const mb=document.createElement('button');mb.className='edit-lyric';mb.style.margin='3px 0';mb.textContent='拍子変更';mb.onclick=()=>changeMeter(barIndex);holder.append(mb)}let b=document.createElement('div');b.className='bar';b.id='bar-'+barIndex;bar.forEach((ch,beat)=>{let el=document.createElement('div');el.className='beat';el.id='beat-'+(barIndex*4+beat);const visibleChord=transposeChord(ch,data.transpose);const chordLabel=document.createElement('span');chordLabel.className='chord-name';chordLabel.textContent=visibleChord||String(beat+1);el.append(chordLabel);if(visibleChord){chordLabel.dataset.moveKey='b:'+barIndex+':'+beat;chordLabel.dataset.moveBar=String(barIndex);chordLabel.title='コードを変更する';chordLabel.onclick=(ev)=>{ev.stopPropagation();selectWhiteSongBar(barIndex);if(showFocusFingering(visibleChord))return;openEdit('chord',barIndex,beat)}};if(visibleChord){const diagram=makeDiagram(visibleChord);diagram.classList.add('fingering-entry');diagram.title='運指を選択・編集';diagram.addEventListener('click',ev=>{ev.stopPropagation();if(editing&&showDiagrams)openFingering(visibleChord);else openEdit('chord',barIndex,beat)});el.append(diagram)}el.onclick=(ev)=>{ev.stopPropagation();if(document.body.dataset.uiMode==='daw'){dawSelectPosition(barIndex);return}selectWhiteSongBar(barIndex);if(visibleChord&&showFocusFingering(visibleChord))return;openEdit('chord',barIndex,beat)};b.append(el)});b.onclick=()=>{if(document.body.dataset.uiMode==='daw')dawSelectPosition(barIndex);else selectWhiteSongBar(barIndex)};b.title='クリックしてこの小節を再生開始位置に選択';holder.append(b);
 const measureDots=document.createElement('div');
 measureDots.className='measure-beat-dots';
 measureDots.setAttribute('aria-label','拍インジケーター');
@@ -3560,7 +3714,7 @@ for(let di=0;di<dotCount;di++){
  dot.dataset.beat=String(di);measureDots.append(dot);
 }
 holder.append(measureDots);
-holder.append(renderBeatGuide(barIndex));top.append(holder);let w=document.createElement('div');w.className='word';w.id='word-'+barIndex;const str=data.words[section][li][bi]||'';const lyric=document.createElement('div');lyric.className='lyric-text';lyric.textContent=str||'　';if(editing){const field=document.createElement('textarea');field.className='bar-lyric-input';field.value=str;field.placeholder='この小節の歌詞を入力・貼り付け';field.setAttribute('aria-label',(barIndex+1)+'小節目の歌詞');field.onchange=()=>{const current=data.words[section][li][bi]||'';if(current!==field.value){data.words[section][li][bi]=field.value;persist()} };field.onclick=ev=>ev.stopPropagation();w.append(field);lyric.style.display='none';}else{w.append(lyric);}const edit=document.createElement('button');edit.className='edit-lyric';edit.textContent='✎ 歌詞を編集';edit.onclick=()=>openEdit('lyric',barIndex);edit.style.display='none';w.append(edit);if(barIndex>0){const merge=document.createElement('button');merge.className='edit-lyric';merge.textContent='↩ 前の小節と結合';merge.onclick=(ev)=>{ev.stopPropagation();mergePreviousBar(barIndex)};w.append(merge)}w.onclick=()=>{if(document.body.dataset.uiMode==='daw')dawSelectPosition(barIndex);else selectWhiteSongBar(barIndex);if(!editing)setPosition(barIndex*4)};holder.append(w)});line.append(top);sec.append(line)});if(lines.some(row=>row.length))root.append(sec)}applySectionMarkerLayout();document.getElementById('baseMeter').value=['4/4','3/4','2/4','6/8','5/4','7/8'].includes(data.baseMeter)?data.baseMeter:'4/4';lastBar=-1;lastBeat=-1;updateHighlight(false);updateCopyOptions();if(whiteSongSelectedBar>=allBars.length)whiteSongSelectedBar=0;selectWhiteSongBar(whiteSongSelectedBar);if(document.body.dataset.uiMode==='daw')dawClearVisuals();updateLoopControls();requestAnimationFrame(fitFocusLyrics)}
+holder.append(renderBeatGuide(barIndex));top.append(holder);let w=document.createElement('div');w.className='word';w.id='word-'+barIndex;const str=data.words[section][li][bi]||'';const lyric=document.createElement('div');lyric.className='lyric-text';lyric.textContent=str||'　';if(editing){const field=document.createElement('textarea');field.className='bar-lyric-input';field.value=str;field.placeholder='この小節の歌詞を入力・貼り付け';field.setAttribute('aria-label',(barIndex+1)+'小節目の歌詞');field.onchange=()=>{const current=data.words[section][li][bi]||'';if(current!==field.value){data.words[section][li][bi]=field.value;persist()} };field.onclick=ev=>ev.stopPropagation();w.append(field);lyric.style.display='none';}else{w.append(lyric);}const edit=document.createElement('button');edit.className='edit-lyric';edit.textContent='✎ 歌詞を編集';edit.onclick=()=>openEdit('lyric',barIndex);edit.style.display='none';w.append(edit);if(barIndex>0){const merge=document.createElement('button');merge.className='edit-lyric';merge.textContent='↩ 前の小節と結合';merge.onclick=(ev)=>{ev.stopPropagation();mergePreviousBar(barIndex)};w.append(merge)}w.onclick=()=>{if(document.body.dataset.uiMode==='daw')dawSelectPosition(barIndex);else selectWhiteSongBar(barIndex);if(!editing)setPosition(barIndex*4)};holder.append(w)});line.append(top);sec.append(line)});if(lines.some(row=>row.length))root.append(sec)}applySectionMarkerLayout();applyScoreLayout();document.getElementById('baseMeter').value=['4/4','3/4','2/4','6/8','5/4','7/8'].includes(data.baseMeter)?data.baseMeter:'4/4';lastBar=-1;lastBeat=-1;updateHighlight(false);updateCopyOptions();if(whiteSongSelectedBar>=allBars.length)whiteSongSelectedBar=0;selectWhiteSongBar(whiteSongSelectedBar);if(document.body.dataset.uiMode==='daw')dawClearVisuals();updateLoopControls();requestAnimationFrame(fitFocusLyrics)}
 let lastBar=-1,lastBeat=-1;
 // Ver.73: the legacy .bar is hidden; scroll the visible bar-wrap/lyrics instead.
 function scrollToPlayingBar(bar){
@@ -3607,40 +3761,42 @@ function updateV100Hud(){
 }
 // Ver.101 fix9: selection must update the actual transport position, not only the highlighted bar.
 let focusSeekMode101=false;
-let focusSeekTarget101=null;
 function toggleFocusSeekMode(event){
  if(event){event.preventDefault();event.stopPropagation()}
  focusSeekMode101=!focusSeekMode101;
  if(focusSeekMode101){
   if(playing||countInActive)pausePlayback();
-  focusSeekTarget101=null;
  }
  updateFocusSeekMode101();
 }
+function cancelFocusSeekMode(){
+ if(!focusSeekMode101)return;
+ focusSeekMode101=false;
+ updateFocusSeekMode101();
+}
 function updateFocusSeekMode101(){
- for(const id of ['v101MobileSeek','focusSeekModeBtn']){
+ for(const id of ['v101MobileSeek','focusSeekModeBtn','compactSeek']){
   const btn=document.getElementById(id);if(!btn)continue;
-  btn.textContent=focusSeekMode101?'🎯 小節をタップして指定':'🎯 開始位置を選択';
+  btn.textContent=focusSeekMode101?'🎯 小節を指定':'🎯 開始位置を選択';
   btn.setAttribute('aria-pressed',String(focusSeekMode101));btn.classList.toggle('active',focusSeekMode101);
  }
 }
 function chooseFocusStart101(index){
  if(!Number.isInteger(index)||index<0||index>=allBars.length)return;
  if(playing||countInActive)pausePlayback();
- // Preserve the chosen location even if another control updates the transport.
- focusSeekTarget101=index*4;
- setPosition(focusSeekTarget101);
+ cueMeasureStart=true;
+ setPosition(index*4);
  selectWhiteSongBar(index);
  lastBar=-1;lastBeat=-1;
  updateHighlight(false);updateControls();
- focusSeekMode101=false;updateFocusSeekMode101();
+ cancelFocusSeekMode();
  scrollToPlayingBar(index);
  const state=document.getElementById('v100State');
  if(state)state.textContent='第'+(index+1)+'小節から再生待機';
 }
 // Capture score taps before legacy chord/lyric handlers (which stop propagation).
 function handleFocusSeek101(e){
- if(!document.body.classList.contains('focus-performance')||!window.matchMedia('(max-width:700px)').matches)return;
+ if(!document.body.classList.contains('focus-performance'))return;
  const sheet=e.target.closest('#songMain #sheet');if(!sheet)return;
  if(focusSeekMode101){
   const holder=e.target.closest('.bar-wrap');
@@ -3652,7 +3808,7 @@ function handleFocusSeek101(e){
   chooseFocusStart101(index);
   return;
  }
- if(e.target.closest('.beat-code,.above-chord,.chord-name'))return;
+ if(!window.matchMedia('(max-width:700px)').matches||e.target.closest('.beat-code,.above-chord,.chord-name'))return;
  e.preventDefault();e.stopImmediatePropagation();togglePlay();updateV100Hud();
 }
 document.addEventListener('click',handleFocusSeek101,true);
@@ -3682,7 +3838,10 @@ if(measureHolder){
  if(dots[currentDot])dots[currentDot].classList.add('is-current');
 }
 document.getElementById('progress').style.width=(position/totalBeats*100)+'%';updateV100Hud();document.getElementById('status').textContent=(playing?'▶ 再生中':'■ 停止中')+'　|　第'+(bar+1)+' / '+allBars.length+'小節　|　'+(beat%4+1)+'拍目　|　移調 '+(data.transpose>=0?'+':'')+data.transpose}
-function updateControls(){syncClickMode();syncCountInBars();document.getElementById('play').textContent=(playing||countInActive)?'Ⅱ 一時停止':'▶ 再生';const quickPlay=document.getElementById('quickPlay');if(quickPlay){quickPlay.textContent=(playing||countInActive)?'Ⅱ 一時停止':'▶ 再生';quickPlay.setAttribute('aria-pressed',String(playing))}updateFocusControls();updateV100Hud()}
+function updateControls(){
+ const mobilePlay=document.getElementById('mobilePlaybackToggle');
+ if(mobilePlay)mobilePlay.textContent=(playing||countInActive)?'Ⅱ 一時停止':'▶ 再生';
+ syncClickMode();syncCountInBars();document.getElementById('play').textContent=(playing||countInActive)?'Ⅱ 一時停止':'▶ 再生';const quickPlay=document.getElementById('quickPlay');if(quickPlay){quickPlay.textContent=(playing||countInActive)?'Ⅱ 一時停止':'▶ 再生';quickPlay.setAttribute('aria-pressed',String(playing))}updateFocusControls();updateV100Hud()}
 // Ver.70: Standard MIDI File (format 0), chord events + tempo/meter meta events.
 function midiVarLen(value){let v=Math.max(0,Math.floor(value)),out=[v&127];while((v>>=7)>0)out.unshift((v&127)|128);return out}
 function midiTextBytes(s){return Array.from(new TextEncoder().encode(s))}
@@ -3896,7 +4055,7 @@ function applyTokiDraft51(){
  persist();render();tokiDraftVerified51=null;alert('試作下書きを配置しました。歌詞とコードの拍位置を譜面と照合して修正してください。');
 }
 function downloadBackup(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hiki_note_v25_backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-const SONG_DB='hikigatari_songs_v1',SONG_STORE='songs';let songDB=null,currentSongId=null,songSaveTimer=null,songLoading=false;
+const SONG_DB='hikigatari_songs_v1',SONG_STORE='songs';let songDB=null,currentSongId=null,songSaveTimer=null,songLoading=false,lastSavedSongContent=null;
 let currentSongOriginalId=null,currentSongGroupName=null;let songMeta={title:'',artist:'',type:'original',key:'C',capo:0};
 compactChorusRows();rebuildBars();document.getElementById('diagramBtn').textContent=showDiagrams?'運指図ON':'運指図OFF';document.getElementById('diagramBtn').classList.toggle('active',showDiagrams);document.getElementById('bpm').value=data.bpm;render();updateControls();
 
@@ -3919,7 +4078,18 @@ const songGet=id=>songTx('readonly',s=>s.get(id));const songAll=()=>songTx('read
 function songId(){return crypto.randomUUID?crypto.randomUUID():'song-'+Date.now()+'-'+Math.random().toString(36).slice(2)}
 function snapshotSong(){return {id:currentSongId,...(currentSongOriginalId?{originalSongId:currentSongOriginalId}:{}),...(currentSongGroupName?{groupName:currentSongGroupName}:{}),...songMeta,bpm:data.bpm,updatedAt:new Date().toISOString(),sheet:JSON.parse(JSON.stringify(data))}}
 function queueSongSave(){if(!currentSongId||songLoading||!songDB)return;clearTimeout(songSaveTimer);songSaveTimer=setTimeout(()=>saveCurrentSong().catch(showSongError),350)}
-async function saveCurrentSong(){if(!currentSongId||!songDB)return;clearTimeout(songSaveTimer);const next=snapshotSong();await historyCheckpoint(next,'編集前');await songPut(next)}
+function songContent(song){return JSON.stringify({...song,updatedAt:null})}
+async function saveCurrentSong(){
+ if(!currentSongId||!songDB)return;
+ clearTimeout(songSaveTimer);
+ songSaveTimer=null;
+ const next=snapshotSong();
+ const content=songContent(next);
+ if(content===lastSavedSongContent)return;
+ await historyCheckpoint(next,'編集前');
+ await songPut(next);
+ if(next.id===currentSongId)lastSavedSongContent=content;
+}
 function showSongError(e){document.getElementById('libraryMessage').textContent='保存エラー: '+(e?.message||e);alert('楽曲を保存できませんでした。データをバックアップしてください。')}
 async function saveSongNow(){if(!currentSongId){alert('先に楽曲一覧から曲を作成・選択してください');return}try{await saveCurrentSong();alert('この端末に保存しました')}catch(e){showSongError(e)}}
 async function saveSongAsNew(){
@@ -3941,7 +4111,7 @@ async function saveSongAsNew(){
 }
 function updateSongMeta(){songMeta={title:document.getElementById('songTitle').value.trim()||'無題の曲',artist:document.getElementById('songArtist').value.trim(),type:document.getElementById('songType').value,key:document.getElementById('songKey').value.trim()||'C',capo:Math.max(0,Math.min(12,Number(document.getElementById('songCapo').value)||0))};document.getElementById('currentSongTitle').textContent=songMeta.title;document.getElementById('sheet').setAttribute('data-notebook-title',songMeta.title);queueSongSave()}
 function fillSongMeta(){document.getElementById('songTitle').value=songMeta.title;document.getElementById('songArtist').value=songMeta.artist;document.getElementById('songType').value=songMeta.type;document.getElementById('songKey').value=songMeta.key;document.getElementById('songCapo').value=songMeta.capo;document.getElementById('currentSongTitle').textContent=songMeta.title;document.getElementById('sheet').setAttribute('data-notebook-title',songMeta.title)}
-async function openLibrary(){collapsedSongGroups.clear();if(currentSongId){try{await saveCurrentSong()}catch(e){showSongError(e);return}}stop();document.body.classList.add('library-open');document.getElementById('libraryView').style.display='block';document.getElementById('songMain').style.display='none';document.getElementById('songMeta').style.display='none';await renderLibrary()}
+async function openLibrary(){collapsedSongGroups.clear();if(currentSongId){try{await saveCurrentSong()}catch(e){showSongError(e);return}}currentSongId=null;lastSavedSongContent=null;stop();document.body.classList.add('library-open');document.getElementById('libraryView').style.display='block';document.getElementById('songMain').style.display='none';document.getElementById('songMeta').style.display='none';await renderLibrary()}
 function showSongSheet(){resetSheetHistory();refreshLyricsMemo();toggleLyricsMemo(false);document.body.classList.remove('library-open');document.getElementById('libraryView').style.display='none';document.getElementById('songMain').style.display='block';document.getElementById('songMeta').style.display='flex';fillSongMeta();document.getElementById('bpm').value=data.bpm;rebuildBars();render();stop();setUiMode(document.body.dataset.uiMode||'performance');window.scrollTo(0,0)}
 // Ver.50: group arrangements by originalSongId. Old records are preserved unchanged.
 const collapsedSongGroups=new Set();
@@ -4139,7 +4309,7 @@ async function loadSongInMode101(id,mode){
  await loadSong(id);
  if(currentSongId===id&&!document.body.classList.contains('library-open'))setUiMode(mode);
 }
-async function loadSong(id){try{const record=await songGet(id);if(!record||record.trashedAt)throw new Error('曲が見つかりません');songLoading=true;currentSongId=record.id;currentSongOriginalId=record.originalSongId||null;currentSongGroupName=record.groupName||null;songMeta={title:record.title,artist:record.artist||'',type:record.type||'original',key:record.key||'C',capo:record.capo||0};data=JSON.parse(JSON.stringify(record.sheet));if(!data.anchors)data.anchors={};if(!data.baseMeter)data.baseMeter='4/4';if(!data.meterChanges)data.meterChanges={};if(!data.anchorBeats)data.anchorBeats={};songLoading=false;showSongSheet()}catch(e){songLoading=false;showSongError(e)}}
+async function loadSong(id){try{const record=await songGet(id);if(!record||record.trashedAt)throw new Error('曲が見つかりません');songLoading=true;currentSongId=record.id;currentSongOriginalId=record.originalSongId||null;currentSongGroupName=record.groupName||null;songMeta={title:record.title,artist:record.artist||'',type:record.type||'original',key:record.key||'C',capo:record.capo||0};data=JSON.parse(JSON.stringify(record.sheet));if(!data.anchors)data.anchors={};if(!data.baseMeter)data.baseMeter='4/4';if(!data.meterChanges)data.meterChanges={};if(!data.anchorBeats)data.anchorBeats={};songLoading=false;showSongSheet();lastSavedSongContent=songContent(snapshotSong())}catch(e){songLoading=false;showSongError(e)}}
 async function createNewSong(){const title=prompt('新しい曲のタイトルを入力してください','無題の曲');if(title===null)return;try{if(currentSongId)await saveCurrentSong();songLoading=true;currentSongId=songId();currentSongOriginalId=null;currentSongGroupName=null;songMeta={title:title.trim()||'無題の曲',artist:'',type:'original',key:'C',capo:0};data={intro:[['','','','']],verse:[],chorus:[],words:{intro:[['']],verse:[],chorus:[]},anchors:{},anchorBeats:{},baseMeter:'4/4',meterChanges:{},bpm:80,transpose:0};songLoading=false;await saveCurrentSong();showSongSheet()}catch(e){songLoading=false;showSongError(e)}}
 async function importLegacySong(){const title=prompt('旧バージョンのコード譜を取り込みます。曲名を入力してください','蝉の声');if(title===null)return;try{if(currentSongId)await saveCurrentSong();const raw=localStorage.getItem('hiki_performance_v31')||localStorage.getItem('hiki_performance_v29')||localStorage.getItem('hiki_performance_v28');if(!raw)throw new Error('旧データが見つかりません');const old=JSON.parse(raw);if(!old.intro||!old.words)throw new Error('旧データ形式を確認できません');currentSongId=songId();currentSongOriginalId=null;currentSongGroupName=null;songMeta={title:title.trim()||'取り込んだ曲',artist:'',type:'original',key:'D',capo:0};data=old;await saveCurrentSong();showSongSheet()}catch(e){showSongError(e)}}
 // Ver.50: portable, versioned backup. Import never deletes existing songs.
@@ -5998,14 +6168,35 @@ const firebaseConfig = {
 const $=id=>document.getElementById(id);
 const status=$('hikiFirebaseAuthStatus'),login=$('hikiFirebaseLogin'),logout=$('hikiFirebaseLogout');
 const start=$('hikiCloudStart'),pause=$('hikiCloudPause'),state=$('hikiCloudState');
-const consentKey='hiki_cloud_sync_enabled_v110';
-let auth,db,user=null,enabled=false,busy=false,dirty=new Set(),interval=null,localApplying=false,session=0;
+const consentKey='hiki_cloud_sync_account_v112';
+const accountKey='hiki_cloud_library_owner_v112';
+let auth,db,user=null,enabled=false,busy=false,dirty=new Set(),interval=null,session=0;
 window.hikiCloudSyncActive=false;
 function note(msg){state.textContent=msg;}
 function timestamp(song){return Date.parse(song?.updatedAt||song?.trashedAt||'')||0;}
 function same(a,b){return JSON.stringify(a)===JSON.stringify(b);}
 function ready(){return enabled&&user&&songDB&&!busy;}
-function cloudSongs(){return collection(db,'users',user.uid,'songs');}
+function cloudSongs(uid){return collection(db,'users',uid,'songs');}
+function currentSync(mySession,uid){return enabled&&session===mySession&&user?.uid===uid;}
+async function receiveSong(remote,mySession,uid){
+ const id=remote.id;
+ if(!currentSync(mySession,uid)||id===currentSongId)return false;
+ const existing=await songGet(id);
+ if(existing&&timestamp(existing)>=timestamp(remote))return false;
+ if(existing)await historyCheckpoint(remote,'クラウド同期前');
+ let applied=false;
+ await songTx('readwrite',store=>{
+  const request=store.get(id);
+  request.onsuccess=()=>{
+   if(!currentSync(mySession,uid)||id===currentSongId)return;
+   if(request.result&&timestamp(request.result)>=timestamp(remote))return;
+   store.put(remote);
+   applied=true;
+  };
+  return request;
+ });
+ return applied;
+}
 function stopSync(){enabled=false;window.hikiCloudSyncActive=false;session++;if(interval)clearInterval(interval);interval=null;start.hidden=!user;pause.hidden=true;note('同期停止中：端末内データはそのまま');}
 // Firestore rejects nested arrays (present in chord measures). Store a JSON payload instead.
 function packSong(song){return {id:song.id,payload:JSON.stringify(song)};}
@@ -6031,7 +6222,7 @@ async function syncOnce(){
  try{
   // IndexedDB must be initialized. Never auto-save the open editor during polling.
   const local=await songAll(),localMap=new Map(local.map(x=>[x.id,x]));
-  const remoteSnap=await getDocs(cloudSongs());
+  const remoteSnap=await getDocs(cloudSongs(uid));
   const remoteMap=new Map();
   for(const d of remoteSnap.docs){const item=unpackSong(d.data().song);if(item&&item.id===d.id&&item.sheet&&typeof item.title==='string')remoteMap.set(d.id,item);}
   let downloaded=0,uploaded=0,conflicts=0;
@@ -6039,12 +6230,8 @@ async function syncOnce(){
    if(mySession!==session)return;
    const existing=localMap.get(id);
    if(!existing||timestamp(remote)>timestamp(existing)){
-    // Avoid replacing an actively edited song; its pending save is allowed to finish first.
-    if(id===currentSongId&&songSaveTimer){dirty.add(id);continue;}
-    if(existing)await historyCheckpoint(remote,'クラウド同期前');
-    localApplying=true;
-    try{await songTx('readwrite',store=>store.put(remote));}finally{localApplying=false;}
-    localMap.set(id,remote);downloaded++;
+    // Keep the open sheet stable and apply the download after returning to the library.
+    if(await receiveSong(remote,mySession,uid)){localMap.set(id,remote);downloaded++;}
     }else if(existing&&timestamp(remote)===timestamp(existing)&&!same(remote,existing)){
     // Timestamp ties are ambiguous; do not overwrite either side automatically.
     conflicts++;
@@ -6057,23 +6244,23 @@ async function syncOnce(){
     // Firestore transaction prevents an older client from overwriting a newer cloud version.
     const newer=await putRemote(item,uid);
     if(newer&&timestamp(newer)>timestamp(item)){
-     if(id===currentSongId&&songSaveTimer){dirty.add(id);continue;}
-     localApplying=true;try{await songTx('readwrite',store=>store.put(newer));}finally{localApplying=false;}
-     downloaded++;
+     if(await receiveSong(newer,mySession,uid))downloaded++;
     }else if(!newer)uploaded++;
    }
   }
-  await syncFingerings(uid);
+  if(!currentSync(mySession,uid))return;
+  await syncFingerings(uid,mySession);
+  if(!currentSync(mySession,uid))return;
   dirty.clear();
   if(document.body.classList.contains('library-open'))await renderLibrary();
   note('同期完了 '+new Date().toLocaleTimeString('ja-JP')+'（送信'+uploaded+'・受信'+downloaded+(conflicts?'・競合控え'+conflicts:'')+'）');
  }catch(e){console.error('Cloud sync error',e);note('同期エラー：'+(e.code||e.message)+'。端末内の曲は保持されています。');}
  finally{busy=false;}
 }
-async function syncFingerings(uid){
+async function syncFingerings(uid,mySession){
  // Merge by code name. Existing local custom shapes win on collision.
  const ref=doc(db,'users',uid,'settings','fingerings');
- const snap=await getDoc(ref);let remote={};if(snap.exists()){const record=snap.data();if(typeof record.valuesJson==='string'){try{remote=JSON.parse(record.valuesJson)||{}}catch(e){console.warn('Invalid cloud fingerings JSON',e)}}else remote=record.values||{};}
+ const snap=await getDoc(ref);if(!currentSync(mySession,uid))return;let remote={};if(snap.exists()){const record=snap.data();if(typeof record.valuesJson==='string'){try{remote=JSON.parse(record.valuesJson)||{}}catch(e){console.warn('Invalid cloud fingerings JSON',e)}}else remote=record.values||{};}
  const local={};for(const key of FINGERING_BACKUP_KEYS){try{local[key]=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{local[key]={};}}
  const merged={};let changed=false;
  for(const key of FINGERING_BACKUP_KEYS){
@@ -6088,7 +6275,7 @@ async function syncFingerings(uid){
 function schedule(){if(interval)clearInterval(interval);interval=setInterval(()=>{if(ready())syncOnce();},15000);}
 function begin(){enabled=true;window.hikiCloudSyncActive=true;start.hidden=true;pause.hidden=false;session++;schedule();syncOnce();}
 window.addEventListener('hiki-local-song-saved',event=>{
- if(localApplying||!enabled)return;
+ if(!enabled)return;
  dirty.add(event.detail.id);
  // Coalesce edits; polling picks up unsent data and retries after network failures.
  if(!busy)setTimeout(()=>{if(ready())syncOnce();},1400);
@@ -6099,7 +6286,11 @@ try{
  onAuthStateChanged(auth,async next=>{
   stopSync();user=next;
   if(user){status.textContent='ログイン中：'+(user.displayName||user.email||'Googleユーザー');login.hidden=true;logout.hidden=false;start.hidden=false;
-   if(localStorage.getItem(consentKey)==='yes'){begin();}else note('同期未開始：バックアップを保存してから「同期を開始」を押してください');
+   const owner=localStorage.getItem(accountKey);
+   if(owner&&owner!==user.uid){
+    start.hidden=true;note('このブラウザの楽曲は別のGoogleアカウントと同期されています。');
+   }else if(owner===user.uid&&localStorage.getItem(consentKey)===user.uid){begin();}
+   else note('同期未開始：バックアップを保存してから「同期を開始」を押してください');
   }else{status.textContent='未ログイン（端末内の楽曲はそのまま）';login.hidden=false;logout.hidden=true;start.hidden=true;}
   login.disabled=false;
  },e=>{status.textContent='認証状態の確認エラー：'+e.message;login.disabled=false;});
@@ -6107,10 +6298,14 @@ try{
  logout.addEventListener('click',async()=>{logout.disabled=true;stopSync();try{await signOut(auth);}catch(e){status.textContent='ログアウト失敗：'+e.message;}finally{logout.disabled=false;}});
  start.addEventListener('click',async()=>{
   if(!user)return;
+  const uid=user.uid,owner=localStorage.getItem(accountKey);
+  if(owner&&owner!==uid)return;
   if(!confirm('初回同期を開始しますか？\n\n先に「全曲バックアップ」で各端末のデータを保存してください。\n同じIDの曲は更新日時の新しいものを優先します。別IDの曲は両方残します。\n端末内の曲は一括削除しません。'))return;
   if(!songDB){note('楽曲データベースの準備ができていません');return;}
   if(currentSongId){try{await saveCurrentSong();}catch(e){note('保存できないため同期を開始しません：'+e.message);return;}}
-  localStorage.setItem(consentKey,'yes');begin();
+  if(user?.uid!==uid)return;
+  localStorage.setItem(accountKey,uid);
+  localStorage.setItem(consentKey,uid);begin();
  });
  pause.addEventListener('click',()=>{localStorage.removeItem(consentKey);stopSync();});
 }catch(e){status.textContent='Firebase初期化エラー：'+e.message;}
