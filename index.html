@@ -4124,7 +4124,28 @@ async function saveSongAsNew(){
 }
 function updateSongMeta(){songMeta={title:document.getElementById('songTitle').value.trim()||'無題の曲',artist:document.getElementById('songArtist').value.trim(),type:document.getElementById('songType').value,key:document.getElementById('songKey').value.trim()||'C',capo:Math.max(0,Math.min(12,Number(document.getElementById('songCapo').value)||0))};document.getElementById('currentSongTitle').textContent=songMeta.title;document.getElementById('sheet').setAttribute('data-notebook-title',songMeta.title);queueSongSave()}
 function fillSongMeta(){document.getElementById('songTitle').value=songMeta.title;document.getElementById('songArtist').value=songMeta.artist;document.getElementById('songType').value=songMeta.type;document.getElementById('songKey').value=songMeta.key;document.getElementById('songCapo').value=songMeta.capo;document.getElementById('currentSongTitle').textContent=songMeta.title;document.getElementById('sheet').setAttribute('data-notebook-title',songMeta.title)}
-async function openLibrary(){collapsedSongGroups.clear();if(currentSongId){try{await saveCurrentSong()}catch(e){showSongError(e);return}}currentSongId=null;lastSavedSongContent=null;stop();document.body.classList.add('library-open');document.getElementById('libraryView').style.display='block';document.getElementById('songMain').style.display='none';document.getElementById('songMeta').style.display='none';await renderLibrary()}
+let libraryReturnPosition=null;
+async function openLibrary(){
+ if(currentSongId){
+  try{await saveCurrentSong()}catch(e){showSongError(e);return}
+ }
+ const returnPosition=libraryReturnPosition;
+ libraryReturnPosition=null;
+ if(!returnPosition)collapsedSongGroups.clear();
+ currentSongId=null;
+ lastSavedSongContent=null;
+ stop();
+ document.body.classList.add('library-open');
+ document.getElementById('libraryView').style.display='block';
+ document.getElementById('songMain').style.display='none';
+ document.getElementById('songMeta').style.display='none';
+ await renderLibrary();
+ if(!returnPosition||!document.body.classList.contains('library-open'))return;
+ const row=[...document.querySelectorAll('#librarySongs .song-row[data-song-id]')]
+  .find(item=>item.dataset.songId===returnPosition.id);
+ const top=row?window.scrollY+row.getBoundingClientRect().top-returnPosition.viewportTop:returnPosition.scrollY;
+ window.scrollTo({top,behavior:'instant'});
+}
 function showSongSheet(){resetSheetHistory();refreshLyricsMemo();toggleLyricsMemo(false);document.body.classList.remove('library-open');document.getElementById('libraryView').style.display='none';document.getElementById('songMain').style.display='block';document.getElementById('songMeta').style.display='flex';fillSongMeta();document.getElementById('bpm').value=data.bpm;rebuildBars();render();stop();setUiMode(document.body.dataset.uiMode||'performance');window.scrollTo(0,0)}
 // Ver.50: group arrangements by originalSongId. Old records are preserved unchanged.
 const collapsedSongGroups=new Set();
@@ -4135,6 +4156,7 @@ async function restoreTrashedSong(id){try{const song=await songGet(id);if(!song|
 async function permanentlyDeleteSong(id){try{const song=await songGet(id);if(!song||!song.trashedAt)return;if(!confirm('「'+song.title+'」を完全に削除しますか？\nこの操作は取り消せません。バックアップがあることを確認してください。'))return;if(window.hikiCloudSyncActive){alert('同期中の完全削除は安全のため一時停止しています。ゴミ箱内のデータは保持されます。');return}await songTx('readwrite',store=>store.delete(id));await renderLibrary()}catch(e){showSongError(e)}}
 function makeSongRow(song,arrangement){
  const row=document.createElement('div');row.className='song-row';
+ row.dataset.songId=song.id;
  if(arrangement)row.classList.add('arrangement-row');
  const info=document.createElement('div');info.style.flex='1';info.style.minWidth='150px';
  const name=document.createElement('strong');name.textContent=song.title;
@@ -4142,8 +4164,8 @@ function makeSongRow(song,arrangement){
  sub.textContent=(arrangement?'アレンジ版 · ':'原曲版 · ')+(song.artist||'アーティスト未設定')+' · '+(song.type==='cover'?'カバー':'オリジナル')+' · Key '+(song.key||'C')+' · BPM '+(song.bpm||80);
  info.append(name,sub);
  const actions=document.createElement('div');actions.className='song-actions';
- const open=document.createElement('button');open.textContent='演奏';open.onclick=()=>loadSongInMode101(song.id,'performance');
- const editOpen=document.createElement('button');editOpen.textContent='歌詞・コード編集・DAW';editOpen.onclick=()=>loadSongInMode101(song.id,'edit');
+ const open=document.createElement('button');open.textContent='演奏';open.onclick=()=>loadSongInMode101(song.id,'performance',row);
+ const editOpen=document.createElement('button');editOpen.textContent='歌詞・コード編集・DAW';editOpen.onclick=()=>loadSongInMode101(song.id,'edit',row);
  const copy=document.createElement('button');copy.textContent='複製';copy.onclick=()=>duplicateSong(song.id);
  const rename=document.createElement('button');rename.textContent='名前変更';rename.onclick=()=>renameSong(song.id);
  const move=document.createElement('button');move.textContent='グループ移動';move.onclick=()=>moveSongToGroup(song.id);
@@ -4154,8 +4176,9 @@ function makeSongRow(song,arrangement){
 }
 async function renderLibrary(){
  if(!songDB)return;
- const box=document.getElementById('librarySongs');box.replaceChildren();
  const stored=await songAll();
+ const box=document.getElementById('librarySongs');
+ box.replaceChildren();
  const all=stored.filter(s=>viewingTrash?!!s.trashedAt:!s.trashedAt);
  const byId=new Map(all.map(s=>[s.id,s]));
  if(viewingTrash){
@@ -4318,9 +4341,15 @@ async function duplicateSong(id){
   await renderLibrary();
  }catch(e){showSongError(e)}
 }
-async function loadSongInMode101(id,mode){
+async function loadSongInMode101(id,mode,row){
+ const returnPosition=row&&window.matchMedia('(max-width: 700px)').matches
+  ?{id,scrollY:window.scrollY,viewportTop:row.getBoundingClientRect().top}
+  :null;
  await loadSong(id);
- if(currentSongId===id&&!document.body.classList.contains('library-open'))setUiMode(mode);
+ if(currentSongId===id&&!document.body.classList.contains('library-open')){
+  libraryReturnPosition=returnPosition;
+  setUiMode(mode);
+ }
 }
 async function loadSong(id){try{const record=await songGet(id);if(!record||record.trashedAt)throw new Error('曲が見つかりません');songLoading=true;currentSongId=record.id;currentSongOriginalId=record.originalSongId||null;currentSongGroupName=record.groupName||null;songMeta={title:record.title,artist:record.artist||'',type:record.type||'original',key:record.key||'C',capo:record.capo||0};data=JSON.parse(JSON.stringify(record.sheet));if(!data.anchors)data.anchors={};if(!data.baseMeter)data.baseMeter='4/4';if(!data.meterChanges)data.meterChanges={};if(!data.anchorBeats)data.anchorBeats={};songLoading=false;showSongSheet();lastSavedSongContent=songContent(snapshotSong())}catch(e){songLoading=false;showSongError(e)}}
 async function createNewSong(){const title=prompt('新しい曲のタイトルを入力してください','無題の曲');if(title===null)return;try{if(currentSongId)await saveCurrentSong();songLoading=true;currentSongId=songId();currentSongOriginalId=null;currentSongGroupName=null;songMeta={title:title.trim()||'無題の曲',artist:'',type:'original',key:'C',capo:0};data={intro:[['','','','']],verse:[],chorus:[],words:{intro:[['']],verse:[],chorus:[]},anchors:{},anchorBeats:{},baseMeter:'4/4',meterChanges:{},bpm:80,transpose:0};songLoading=false;await saveCurrentSong();showSongSheet()}catch(e){songLoading=false;showSongError(e)}}
