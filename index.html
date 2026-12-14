@@ -1349,70 +1349,73 @@ header>.mode-tabs #backToLibrary101{flex:0 0 auto!important}
 @media(max-width:380px){body.focus-performance #v100Transport{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
 
-<style id="ver140-mobile-performance-compact">
-/* Ver.140: iPhone performance HUD only. No changes to playback or stored songs. */
+<style id="mobile-performance-controls">
 @media (max-width:700px){
+ body.focus-performance #fingeringReferenceNotice,
+ body.focus-performance #songMain .measure-add-toolbar{display:none!important}
  body.focus-performance #v100Hud{
-  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
-  grid-template-areas:"status status status status" "settings settings settings settings" "transport transport transport library"!important;
-  gap:7px!important;padding:8px 10px 9px!important;
-  align-items:stretch!important;box-sizing:border-box!important;
+  grid-template-columns:minmax(0,1fr) 76px!important;
+  grid-template-areas:"transport menu" "transpose status"!important;
+  gap:3px 5px!important;padding:2px 6px!important;
  }
- body.focus-performance #v100Hud>div:first-child{
-  grid-area:status!important;display:flex!important;gap:5px 10px!important;
-  flex-wrap:wrap!important;align-items:center!important;min-width:0!important;
- }
- body.focus-performance #v100Measure{font-size:14px!important;line-height:1.3!important;}
- body.focus-performance #v100State{font-size:11px!important;}
- body.focus-performance #mobileViewSettings{
-  grid-area:settings!important;display:grid!important;
-  grid-template-columns:1.15fr 1fr .75fr .75fr!important;
-  gap:5px!important;width:100%!important;min-width:0!important;
-  margin:0!important;padding:0!important;align-items:stretch!important;
- }
- body.focus-performance #mobileViewSettings>button,
- body.focus-performance #mobileViewSettings>select,
- body.focus-performance #mobileViewSettings>label{
-  min-width:0!important;width:100%!important;min-height:44px!important;
-  margin:0!important;padding:6px 4px!important;box-sizing:border-box!important;
-  font-size:clamp(11px,3vw,14px)!important;line-height:1.2!important;
-  border-radius:9px!important;white-space:nowrap!important;
- }
- body.focus-performance #mobileViewSettings>label{
-  grid-column:span 2;display:flex!important;align-items:center!important;
-  justify-content:center!important;gap:6px!important;
- }
- body.focus-performance #mobileViewSettings #mobileBpm{
-  flex:none;width:64px!important;min-width:64px!important;max-width:none!important;
-  padding:4px 6px!important;font-size:16px!important;box-sizing:border-box!important;
-  text-align:center;appearance:textfield;
- }
- #mobileBpm::-webkit-inner-spin-button,#mobileBpm::-webkit-outer-spin-button{appearance:none;margin:0}
- body.focus-performance #mobileViewSettings #mobilePlaybackToggle{grid-column:span 2}
  body.focus-performance #v100Transport{
   grid-area:transport!important;display:grid!important;
-  grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  gap:5px!important;min-width:0!important;margin:0!important;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr) auto!important;
+  gap:4px!important;margin:0!important;width:100%!important;
  }
+ body.focus-performance #mobilePerformanceMenuToggle{
+  grid-area:menu;display:flex;align-items:center;justify-content:center;
+  padding:0 7px;border:1px solid #79a8c5;border-radius:8px;
+  color:#fff;background:#28516b;cursor:pointer;white-space:nowrap;
+ }
+ #mobilePerformanceMenuToggle[aria-expanded="true"]{background:#146587}
  body.focus-performance #v100Transport button,
- body.focus-performance #v100Transport #v101MobileSeek{
-  grid-column:auto!important;min-width:0!important;width:100%!important;
-  min-height:46px!important;padding:7px 3px!important;
-  font-size:clamp(10px,2.8vw,13px)!important;line-height:1.25!important;
-  white-space:normal!important;overflow:visible!important;text-overflow:unset!important;
-  border-radius:9px!important;
+ #mobilePerformanceMenuToggle,
+ #v100Hud .mobile-transpose button{
+  min-height:44px!important;min-width:0!important;padding:4px 5px!important;
+  font-size:clamp(11px,3.25vw,14px)!important;white-space:nowrap!important;
+  line-height:1.2!important;box-sizing:border-box;
  }
- body.focus-performance:not(.library-open) #v101Library{
-  grid-area:library!important;justify-self:stretch!important;
-  position:relative!important;top:auto!important;left:auto!important;
-  width:100%!important;min-width:0!important;min-height:46px!important;
-  padding:6px 2px!important;margin:0!important;
-  font-size:clamp(10px,2.8vw,13px)!important;line-height:1.25!important;
-  white-space:normal!important;border-radius:9px!important;
+ #v100Hud .mobile-bpm{
+  display:flex;align-items:center;gap:3px;font-size:11px;white-space:nowrap;
  }
-}
-@media (max-width:380px){
- body.focus-performance #mobileViewSettings{grid-template-columns:repeat(4,minmax(0,1fr))!important;}
+ #v100Hud #mobileBpm{
+  width:3em;min-height:44px;padding:2px;box-sizing:border-box;
+  text-align:center;font-size:16px;appearance:textfield;
+ }
+ #mobileBpm::-webkit-inner-spin-button,#mobileBpm::-webkit-outer-spin-button{appearance:none;margin:0}
+ #v100Hud .mobile-transpose{
+  grid-area:transpose;display:grid;grid-template-columns:44px auto 44px;
+  justify-content:start;align-items:center;gap:4px;
+ }
+ #mobileTransposeValue{
+  min-width:3.5em;text-align:center;font-size:13px;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+ }
+ body.focus-performance #v100Hud .mobile-performance-status{
+  grid-area:status;display:grid;align-content:center;text-align:right;
+  gap:1px;min-width:0;min-inline-size:min-content;justify-self:end;
+ }
+ #v100Hud #v100Measure{font-size:13px;line-height:1.2}
+ #v100Hud #v100State{font-size:11px;line-height:1.2;white-space:normal}
+ #v100Hud #v100BeatDots{display:none}
+ body.focus-performance #mobileViewSettings[hidden]{display:none!important}
+ body.focus-performance #mobileViewSettings:not([hidden]){
+  grid-area:3 / 1 / auto / -1!important;display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:5px!important;
+  max-height:42vh;max-height:42dvh;overflow:auto;overscroll-behavior:contain;
+  padding:4px 0;width:100%;min-width:0;margin:0;
+ }
+ body.focus-performance #mobileViewSettings button,
+ body.focus-performance #mobileViewSettings select{
+  min-width:0!important;min-height:44px!important;width:100%;
+  padding:5px!important;margin:0!important;font-size:13px!important;white-space:normal;
+ }
+ #mobileViewSettings .score-layout-menu[open]{grid-column:1/-1}
+ body.focus-performance:not(.library-open) #mobileViewSettings #v101Library{justify-self:stretch}
+ body.focus-performance #mobileViewSettings #v101MobileSeek.active{
+  background:#765b1c;border-color:#ffd36b;color:#fff;
+ }
 }
 </style>
 <style id="measure-add-visible-fix"><!-- -->
@@ -1503,18 +1506,6 @@ header>.mode-tabs #backToLibrary101{flex:0 0 auto!important}
 #songMain #sheet[data-lyric-frame="row"] .word .bar-lyric-input:focus{outline-offset:-2px}
 @media(max-width:700px){
  body.focus-performance #songMain{touch-action:pan-x pan-y}
- #mobileViewSettings .score-layout-menu,
- body.focus-performance #mobileViewSettings #mobileEditMode{grid-column:span 2}
- #mobileViewSettings .score-layout-menu[open]{grid-column:1/-1}
- body.focus-performance #mobileViewSettings .mobile-transpose{
-  grid-column:1/-1;display:grid;grid-template-columns:1fr auto 1fr auto;
-  align-items:center;gap:5px;min-width:0;
- }
- body.focus-performance #mobileViewSettings .mobile-transpose button{min-width:0!important}
- #mobileTransposeValue{text-align:center;min-width:3.5em;font-size:14px;font-variant-numeric:tabular-nums}
- body.focus-performance #mobileViewSettings #mobileEditMode{
-  color:#fff;background:#28516b;border:1px solid #79a8c5;white-space:nowrap!important;
- }
 }
 @media(max-width:600px){
  body[data-ui-mode="edit"] header > .mode-tabs{
@@ -1571,15 +1562,38 @@ header>.mode-tabs #backToLibrary101{flex:0 0 auto!important}
  </div>
 </div><div class="focus-tip">小節をタップして再生位置を選べます。コード音の試聴はDAWタブから操作できます。</div>
 <div class="status" id="status">停止中</div><div class="progress"><div id="progress"></div></div></header>
-<div style="background:#1d3b4c;color:#d8f3ff;padding:7px 14px;font-size:12px">運指図は標準チューニングの構成音から生成した候補です。指番号・セーハは推測表示しません。演奏前に押さえやすさを確認してください。</div>
-<section id="libraryView" style="display:none;padding:18px;max-width:950px;margin:auto"><div class="library-title-row"><h2>♫ マイ楽曲</h2><label class="theme-switcher" for="themeModeLibrary">画面の色 <select id="themeModeLibrary" aria-label="画面の配色" onchange="setAppTheme(this.value)"><option value="dark">☾ ダーク</option><option value="light">☀ ライト</option><option value="auto">◐ 自動（端末設定）</option></select></label></div><p style="color:#bdd1e0">この端末に保存した曲を開けます。編集内容は自動保存されます。</p><button class="primary" onclick="createNewSong()">＋ 新しい曲を作成</button> <button onclick="toggleTrashView()" id="trashViewBtn">🗑 ゴミ箱</button> <button onclick="importLegacySong()">旧バージョンの曲を取り込む</button> <button onclick="exportSongLibrary()">⬇ 全曲バックアップ</button> <button onclick="document.getElementById('songRestoreFile').click()">⬆ バックアップから復元</button><input id="songRestoreFile" type="file" accept=".json,application/json" style="display:none" onchange="restoreSongLibrary(event)"><div style="margin:15px 0;display:flex;gap:8px;flex-wrap:wrap"><input id="librarySearch" placeholder="曲名・アーティスト名で検索" oninput="renderLibrary()" style="min-width:220px;padding:12px;flex:1"><select id="librarySort" onchange="renderLibrary()" style="padding:12px"><option value="updated">更新が新しい順</option><option value="title">曲名順</option></select></div><div id="librarySongs"></div><p id="libraryMessage" style="color:#ffd36b"></p></section><div id="v100Hud" aria-live="off"><div><div id="v100Measure">第1小節</div><div id="v100BeatDots" aria-label="拍位置"></div><small id="v100State">タッチで一時停止</small></div><div id="mobileViewSettings"><button type="button" id="mobileNotebookToggle" onclick="event.stopPropagation();togglePerformanceNotebook()" aria-pressed="false">📓 ノート OFF</button><select id="mobileSheetView" aria-label="表示モード" onchange="setSheetView(this.value)"><option value="normal">通常</option><option value="compact">コンパクト</option><option value="chords">コードのみ</option></select><button type="button" onclick="event.stopPropagation();changeAppScale(-10)">− 縮小</button><button type="button" onclick="event.stopPropagation();changeAppScale(10)">＋ 拡大</button><label>BPM <input id="mobileBpm" type="number" min="30" max="240" value="80" onchange="changeBpmFrom(this)" onclick="event.stopPropagation()"></label><button type="button" class="primary" id="mobilePlaybackToggle" onclick="togglePlay()">▶ 再生</button><details class="score-layout-menu"><summary>⚙ 表示設定</summary><div data-score-layout-menu></div></details><button type="button" id="mobileEditMode" class="mode-tab" data-mode="edit" onclick="setUiMode('edit')">✍ 歌詞・コード入力</button>
- <div class="mobile-transpose" role="group" aria-label="キーの移調">
-  <button type="button" aria-label="キーを半音下げる" onclick="transposeBy(-1)">− 半音</button>
-  <output id="mobileTransposeValue" aria-label="移調量（半音）">0 半音</output>
-  <button type="button" aria-label="キーを半音上げる" onclick="transposeBy(1)">＋ 半音</button>
-  <button type="button" onclick="resetToOriginalKey()">原曲キー</button>
+<div id="fingeringReferenceNotice" style="background:#1d3b4c;color:#d8f3ff;padding:7px 14px;font-size:12px">運指図は標準チューニングの構成音から生成した候補です。指番号・セーハは推測表示しません。演奏前に押さえやすさを確認してください。</div>
+<section id="libraryView" style="display:none;padding:18px;max-width:950px;margin:auto"><div class="library-title-row"><h2>♫ マイ楽曲</h2><label class="theme-switcher" for="themeModeLibrary">画面の色 <select id="themeModeLibrary" aria-label="画面の配色" onchange="setAppTheme(this.value)"><option value="dark">☾ ダーク</option><option value="light">☀ ライト</option><option value="auto">◐ 自動（端末設定）</option></select></label></div><p style="color:#bdd1e0">この端末に保存した曲を開けます。編集内容は自動保存されます。</p><button class="primary" onclick="createNewSong()">＋ 新しい曲を作成</button> <button onclick="toggleTrashView()" id="trashViewBtn">🗑 ゴミ箱</button> <button onclick="importLegacySong()">旧バージョンの曲を取り込む</button> <button onclick="exportSongLibrary()">⬇ 全曲バックアップ</button> <button onclick="document.getElementById('songRestoreFile').click()">⬆ バックアップから復元</button><input id="songRestoreFile" type="file" accept=".json,application/json" style="display:none" onchange="restoreSongLibrary(event)"><div style="margin:15px 0;display:flex;gap:8px;flex-wrap:wrap"><input id="librarySearch" placeholder="曲名・アーティスト名で検索" oninput="renderLibrary()" style="min-width:220px;padding:12px;flex:1"><select id="librarySort" onchange="renderLibrary()" style="padding:12px"><option value="updated">更新が新しい順</option><option value="title">曲名順</option></select></div><div id="librarySongs"></div><p id="libraryMessage" style="color:#ffd36b"></p></section><div id="v100Hud" aria-live="off">
+ <div id="v100Transport">
+  <button type="button" class="primary" id="mobilePlaybackToggle" onclick="togglePlay()">▶ 再生</button>
+  <button type="button" id="v100Restart" onclick="event.stopPropagation();restartFromBeginning()">↩ 曲頭</button>
+  <label class="mobile-bpm">BPM <input id="mobileBpm" type="number" min="30" max="240" value="80" onchange="changeBpmFrom(this)" onclick="event.stopPropagation()"></label>
  </div>
- </div><div id="v100Transport"><button type="button" id="v101MobileSeek" onclick="toggleFocusSeekMode(event)" aria-pressed="false">🎯 開始位置を選択</button><button type="button" id="v100Restart" onclick="event.stopPropagation();restartFromBeginning()">↩ 最初から</button><button type="button" id="v100Resume" onclick="event.stopPropagation();resumeFromHere()">▶ ここから</button></div><button id="v101Library" type="button" onclick="event.stopPropagation();returnToLibrary101()">← マイ楽曲</button></div><main id="songMain"><p class="notice">コードと歌詞を小節ごとに上下表示。▶再生でBPMに合わせてハイライトとスクロールが進みます。<b>音源再生はありません。</b> コードの拍・歌詞の小節割りは仮配置です。編集ONではコード名をタップしてコードを変更できます。運指図をタップすると運指の選択・自作・保存ができます。最下部の「＋ 最終小節の後に追加」から続きを書き足せます。編集ONでは各小節の歌詞欄に直接入力できます。コードは各拍のボックスをタップして設定します。編集ONのときはコードや歌詞をタップして変更できます。編集OFFではコードをタップするとその拍から再生位置を指定できます。</p><section class="copy-panel" style="margin:12px 0"><h3>🎼 基本拍子（Ver.70）</h3><div class="meter-tools"><label>拍子 <select id="baseMeter" onchange="setBaseMeter(this.value)"><option>4/4</option><option>3/4</option><option>2/4</option><option>6/8</option><option>5/4</option><option>7/8</option></select></label><span class="help">途中の変更は各小節の「拍子変更」で設定。変更した小節から次の変更まで有効です。</span></div></section><section class="copy-panel" id="sectionMarkerPanel"><h3>🎵 セクション区切り（Ver.113）</h3><p class="help">任意の小節からIntro・Verse・Chorusなどを設定すると、その小節から新しい行に表示します。コード・歌詞・拍位置は変更しません。設定しない場合は従来の区切りを表示します。</p><div class="fields" style="display:flex;flex-wrap:wrap;gap:8px;align-items:end"><label>開始小節 <input id="markerBar" type="number" min="1" value="1" style="width:85px"></label><label>セクション名 <input id="markerName" list="sectionNames" placeholder="Chorus" maxlength="60" style="width:170px"></label><datalist id="sectionNames"><option value="Intro"><option value="Verse 1"><option value="Verse 2"><option value="Pre-Chorus"><option value="Chorus"><option value="Bridge"><option value="Interlude"><option value="Outro"></datalist><button type="button" onclick="setSectionMarker()">この小節から区切る</button></div><div id="sectionMarkerList" class="help" style="margin-top:10px"></div></section><div class="lyrics-workspace"><div class="measure-add-toolbar" role="group" aria-label="小節の追加"><label class="measure-insert-label">指定小節 <input id="insertMeasureNumber" type="number" min="1" value="1" inputmode="numeric" aria-label="挿入位置の小節番号"></label><button type="button" class="measure-add-main" onclick="insertMeasureAt(false)">＋ 指定小節の前に追加</button><button type="button" class="measure-add-main" onclick="insertMeasureAt(true)">＋ 指定小節の後に追加</button><button type="button" onclick="appendBar()">＋ 最後に追加</button><span>例：1を指定して「後に追加」→ 2小節目に空白を挿入</span></div><div id="sheet" data-notebook-title="弾き語りノート"></div><aside class="lyrics-memo" id="lyricsMemoPanel" aria-label="歌詞メモ帳"><h3>📝 歌詞メモ帳（Ver.113）</h3><p class="help">歌詞をまとめて貼り付け、必要な部分を選択してコピーできます。小節の歌詞欄へ貼り付けてください。</p><textarea id="lyricsMemoText" spellcheck="false" placeholder="ここに歌詞全体を貼り付けます" oninput="updateLyricsMemo()"></textarea><div class="lyrics-memo-actions"><button type="button" onclick="copyLyricsMemoSelection()">選択部分をコピー</button><button type="button" onclick="copyLyricsMemoAll()">全文コピー</button><button type="button" class="memo-close" onclick="toggleLyricsMemo(false)">閉じる</button></div><button id="chatImportSeparateNotes" type="button" onclick="chatImportSeparateNotes()" hidden>確認事項を歌詞から分ける</button><details id="chatImportSongNotesPanel" hidden><summary>取り込み時の確認事項（歌詞とは別）</summary><div id="chatImportSongNotes" style="white-space:pre-wrap;font-size:12px;line-height:1.6;max-height:220px;overflow:auto"></div></details><p class="lyrics-memo-status" id="lyricsMemoStatus" role="status">楽曲ごとに自動保存します。</p></aside></div><section class="copy-panel" id="chatImportPanel" hidden>
+ <div class="mobile-transpose" role="group" aria-label="キーの移調">
+  <button type="button" aria-label="キーを半音下げる" onclick="transposeBy(-1)">−</button>
+  <output id="mobileTransposeValue" aria-label="移調量（半音）">0 半音</output>
+  <button type="button" aria-label="キーを半音上げる" onclick="transposeBy(1)">＋</button>
+ </div>
+ <div class="mobile-performance-status">
+  <div id="v100Measure">第1小節</div>
+  <div id="v100BeatDots" aria-label="拍位置"></div>
+  <small id="v100State">タップで再生</small>
+ </div>
+ <button type="button" id="mobilePerformanceMenuToggle" aria-expanded="false" aria-controls="mobileViewSettings" onclick="setMobilePerformanceMenu(this.getAttribute('aria-expanded')==='false')">メニュー</button>
+ <div id="mobileViewSettings" hidden>
+  <button type="button" id="v101MobileSeek" onclick="toggleFocusSeekMode(event)" aria-pressed="false">🎯 開始位置を選択</button>
+  <button type="button" id="v100Resume" onclick="event.stopPropagation();resumeFromHere()">▶ ここから</button>
+  <button type="button" onclick="resetToOriginalKey()">原曲キー</button>
+  <button type="button" id="mobileAutoScroll" onclick="toggleScroll()">自動スクロールON</button>
+  <details class="score-layout-menu"><summary>⚙ 表示設定</summary><div data-score-layout-menu></div></details>
+  <button type="button" id="mobileEditMode" class="mode-tab" data-mode="edit" onclick="setUiMode('edit')">✍ 歌詞・コード入力</button>
+  <button type="button" id="mobileNotebookToggle" onclick="event.stopPropagation();togglePerformanceNotebook()" aria-pressed="false">📓 ノート OFF</button>
+  <select id="mobileSheetView" aria-label="表示モード" onchange="setSheetView(this.value)"><option value="normal">通常</option><option value="compact">コンパクト</option><option value="chords">コードのみ</option></select>
+  <button type="button" onclick="event.stopPropagation();changeAppScale(-10)">− 縮小</button>
+  <button type="button" onclick="event.stopPropagation();changeAppScale(10)">＋ 拡大</button>
+  <button id="v101Library" type="button" onclick="event.stopPropagation();returnToLibrary101()">← マイ楽曲</button>
+ </div>
+</div><main id="songMain"><p class="notice">コードと歌詞を小節ごとに上下表示。▶再生でBPMに合わせてハイライトとスクロールが進みます。<b>音源再生はありません。</b> コードの拍・歌詞の小節割りは仮配置です。編集ONではコード名をタップしてコードを変更できます。運指図をタップすると運指の選択・自作・保存ができます。最下部の「＋ 最終小節の後に追加」から続きを書き足せます。編集ONでは各小節の歌詞欄に直接入力できます。コードは各拍のボックスをタップして設定します。編集ONのときはコードや歌詞をタップして変更できます。編集OFFではコードをタップするとその拍から再生位置を指定できます。</p><section class="copy-panel" style="margin:12px 0"><h3>🎼 基本拍子（Ver.70）</h3><div class="meter-tools"><label>拍子 <select id="baseMeter" onchange="setBaseMeter(this.value)"><option>4/4</option><option>3/4</option><option>2/4</option><option>6/8</option><option>5/4</option><option>7/8</option></select></label><span class="help">途中の変更は各小節の「拍子変更」で設定。変更した小節から次の変更まで有効です。</span></div></section><section class="copy-panel" id="sectionMarkerPanel"><h3>🎵 セクション区切り（Ver.113）</h3><p class="help">任意の小節からIntro・Verse・Chorusなどを設定すると、その小節から新しい行に表示します。コード・歌詞・拍位置は変更しません。設定しない場合は従来の区切りを表示します。</p><div class="fields" style="display:flex;flex-wrap:wrap;gap:8px;align-items:end"><label>開始小節 <input id="markerBar" type="number" min="1" value="1" style="width:85px"></label><label>セクション名 <input id="markerName" list="sectionNames" placeholder="Chorus" maxlength="60" style="width:170px"></label><datalist id="sectionNames"><option value="Intro"><option value="Verse 1"><option value="Verse 2"><option value="Pre-Chorus"><option value="Chorus"><option value="Bridge"><option value="Interlude"><option value="Outro"></datalist><button type="button" onclick="setSectionMarker()">この小節から区切る</button></div><div id="sectionMarkerList" class="help" style="margin-top:10px"></div></section><div class="lyrics-workspace"><div class="measure-add-toolbar" role="group" aria-label="小節の追加"><label class="measure-insert-label">指定小節 <input id="insertMeasureNumber" type="number" min="1" value="1" inputmode="numeric" aria-label="挿入位置の小節番号"></label><button type="button" class="measure-add-main" onclick="insertMeasureAt(false)">＋ 指定小節の前に追加</button><button type="button" class="measure-add-main" onclick="insertMeasureAt(true)">＋ 指定小節の後に追加</button><button type="button" onclick="appendBar()">＋ 最後に追加</button><span>例：1を指定して「後に追加」→ 2小節目に空白を挿入</span></div><div id="sheet" data-notebook-title="弾き語りノート"></div><aside class="lyrics-memo" id="lyricsMemoPanel" aria-label="歌詞メモ帳"><h3>📝 歌詞メモ帳（Ver.113）</h3><p class="help">歌詞をまとめて貼り付け、必要な部分を選択してコピーできます。小節の歌詞欄へ貼り付けてください。</p><textarea id="lyricsMemoText" spellcheck="false" placeholder="ここに歌詞全体を貼り付けます" oninput="updateLyricsMemo()"></textarea><div class="lyrics-memo-actions"><button type="button" onclick="copyLyricsMemoSelection()">選択部分をコピー</button><button type="button" onclick="copyLyricsMemoAll()">全文コピー</button><button type="button" class="memo-close" onclick="toggleLyricsMemo(false)">閉じる</button></div><button id="chatImportSeparateNotes" type="button" onclick="chatImportSeparateNotes()" hidden>確認事項を歌詞から分ける</button><details id="chatImportSongNotesPanel" hidden><summary>取り込み時の確認事項（歌詞とは別）</summary><div id="chatImportSongNotes" style="white-space:pre-wrap;font-size:12px;line-height:1.6;max-height:220px;overflow:auto"></div></details><p class="lyrics-memo-status" id="lyricsMemoStatus" role="status">楽曲ごとに自動保存します。</p></aside></div><section class="copy-panel" id="chatImportPanel" hidden>
 <div class="chat-import-heading"><div><h3>💬 ChatGPTでコード・歌詞を作る</h3><p>画像をChatGPTへ送って、できたデータを下書きとして取り込みます。取り込んだ後は自由に編集できます。</p></div><button type="button" onclick="chatImportClose()">閉じる</button></div>
 <aside class="chat-import-notice"><strong>先に1曲分の画像をまとめてから、最後に手動で仕上げてください。</strong><p>続きの画像は同じChatGPTのチャットに送り、「前の分とつなげて、1曲分の取込データにしてください」と伝えます。すべての画像がそろってから、手順2で取り込んでください。</p><p>後から作り直したデータは別の新しい曲になります。アプリで手動修正した内容は、そのデータへ自動で引き継がれません。</p></aside>
 <div class="chat-import-layout" style="margin:14px 0;padding:14px;border:1px solid #62869b;border-radius:10px;background:#122f43">
@@ -2414,7 +2428,15 @@ function syncClickMode(){const mode=data.clickMode==='count'?'count':'continuous
 function setClickMode(mode){data.clickMode=mode==='count'?'count':'continuous';persist();syncClickMode()}
 function showCountIn(message){for(const id of ['countInStatus','focusCountInStatus']){const el=document.getElementById(id);if(el)el.textContent=message}}
 function cancelCountIn(){countInActive=false;cancelAnimationFrame(countInFrame);countInLastBeat=-1;showCountIn('')}
+function setMobilePerformanceMenu(open){
+ const panel=document.getElementById('mobileViewSettings');
+ const toggle=document.getElementById('mobilePerformanceMenuToggle');
+ if(!open&&panel.contains(document.activeElement))toggle.focus({preventScroll:true});
+ panel.hidden=!open;
+ toggle.setAttribute('aria-expanded',String(open));
+}
 function startCountIn(bars=countInBars){
+ setMobilePerformanceMenu(false);
  cancelCountIn();countInActive=true;countInStart=performance.now();clickAudio();
  const meter=meterAt(Math.floor(position/4)).split('/');const beats=Math.max(1,Number(meter[0])||4);
  const denominator=Math.max(1,Number(meter[1])||4);const interval=60000/tempo()*4/denominator;
@@ -2428,7 +2450,7 @@ function togglePlay(){closeFocusFingering();stopWholeSongPreview();clickLastStan
  if(playing){position=Math.min(nowPosition(),Math.max(0,totalBeats-0.001));
  cueMeasureStart=document.body.classList.contains('focus-performance');
  playing=false;cancelAnimationFrame(raf);clearBeatGuide();updateHighlight(false)}
- else{if(loopRangeEnabled){const {start,end}=loopBounds();if(position<start*4||position>=(end+1)*4)position=start*4}else if(position>=totalBeats-0.01)position=0;
+ else{setMobilePerformanceMenu(false);if(loopRangeEnabled){const {start,end}=loopBounds();if(position<start*4||position>=(end+1)*4)position=start*4}else if(position>=totalBeats-0.01)position=0;
  if(cueMeasureStart||(document.body.classList.contains('focus-performance')&&position>0)){
   cueMeasureStart=true;
   setPosition(Math.floor(position/4)*4);
@@ -2441,6 +2463,7 @@ function togglePlay(){closeFocusFingering();stopWholeSongPreview();clickLastStan
 
 // The explicit restart button uses the configured count-in from the song beginning.
 function restartFromBeginning(){
+ setMobilePerformanceMenu(false);
  cancelFocusSeekMode();
  cancelCountIn();
  if(playing){playing=false;cancelAnimationFrame(raf)}
@@ -2517,9 +2540,11 @@ function updateFocusControls(){
  updateClickButtons();
  const p=document.getElementById('focusPlay'),s=document.getElementById('focusScroll');
  if(p)p.textContent=(playing||countInActive)?'Ⅱ 一時停止':'▶ 再生';
- if(s)s.textContent=scrolling?'自動スクロールON':'自動スクロールOFF';
+ for(const button of [s,document.getElementById('mobileAutoScroll')]){
+  if(button)button.textContent=scrolling?'自動スクロールON':'自動スクロールOFF';
+ }
 }
-function toggleFocusPerformance(){closeFocusFingering();
+function toggleFocusPerformance(){closeFocusFingering();setMobilePerformanceMenu(false);
  focusPerformanceActive=!focusPerformanceActive;
  if(focusPerformanceActive){
   focusPreviousEditing=editing;
@@ -3739,11 +3764,12 @@ function scrollToPlayingBar(bar){
  // Otherwise the current measure can scroll underneath the toolbar on desktop.
  const header=document.body.classList.contains('focus-performance')?document.querySelector('header'):null;
  const headerBottom=header&&getComputedStyle(header).position==='sticky'?Math.max(0,header.getBoundingClientRect().bottom):0;
- const hudBottom=hud?Math.max(0,hud.getBoundingClientRect().bottom):0;
+ const mobileHudVisible=hud&&hud.getClientRects().length>0;
+ const hudBottom=mobileHudVisible?Math.max(0,hud.getBoundingClientRect().bottom):0;
  const obstructionBottom=Math.max(headerBottom,hudBottom);
  const r=target.getBoundingClientRect();
  const availableHeight=Math.max(0,window.innerHeight-obstructionBottom);
- const desiredTop=obstructionBottom+Math.min(90,Math.max(16,availableHeight*.15));
+ const desiredTop=obstructionBottom+(mobileHudVisible?12:Math.min(90,Math.max(16,availableHeight*.15)));
  const delta=r.top-desiredTop;
  if(Math.abs(delta)<12)return;
  let parent=target.parentElement;
@@ -3770,7 +3796,7 @@ function updateV100Hud(){
  const dots=document.getElementById('v100BeatDots');
  if(dots.children.length!==count)dots.replaceChildren(...Array.from({length:count},()=>document.createElement('i')));
  Array.from(dots.children).forEach((dot,i)=>dot.classList.toggle('active',i===current));
- document.getElementById('v100State').textContent=countInActive?'準備クリック '+(Math.max(1,countInLastBeat+1))+'拍目':playing?'タップで一時停止':'タップで再開';
+ document.getElementById('v100State').textContent=focusSeekMode101?'譜面の小節をタップ':countInActive?'準備クリック '+(Math.max(1,countInLastBeat+1))+'拍目':playing?'タップで一時停止':'タップで再開';
 }
 // Ver.101 fix9: selection must update the actual transport position, not only the highlighted bar.
 let focusSeekMode101=false;
@@ -3779,8 +3805,10 @@ function toggleFocusSeekMode(event){
  focusSeekMode101=!focusSeekMode101;
  if(focusSeekMode101){
   if(playing||countInActive)pausePlayback();
+  if(event?.currentTarget?.id==='v101MobileSeek')setMobilePerformanceMenu(false);
  }
  updateFocusSeekMode101();
+ updateV100Hud();
 }
 function cancelFocusSeekMode(){
  if(!focusSeekMode101)return;
