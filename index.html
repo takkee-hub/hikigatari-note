@@ -1517,6 +1517,81 @@ header>.mode-tabs #backToLibrary101{flex:0 0 auto!important}
  }
 }
 </style>
+<style id="iphone-landscape-performance">
+html[data-iphone-landscape] body.focus-performance:not(.library-open) header {
+ position:static!important;height:0!important;padding:0!important;overflow:hidden!important;
+}
+html[data-iphone-landscape] body.focus-performance #focusControls,
+html[data-iphone-landscape] body.focus-performance #fingeringReferenceNotice,
+html[data-iphone-landscape] body.focus-performance #songMain .measure-add-toolbar {
+ display:none!important;
+}
+html[data-iphone-landscape] body.focus-performance:not(.library-open) #v100Hud {
+ --landscape-control-height:clamp(36px,11dvh,44px);
+ --landscape-toolbar-height:calc(var(--landscape-control-height) + 7px);
+ position:sticky;top:0;z-index:110;display:grid!important;
+ background:#12263a;color:#f3f7fb;border-bottom:1px solid #35536b;
+ grid-template-columns:auto auto minmax(0,1fr) auto!important;
+ grid-template-areas:"transport transpose status menu"!important;
+ align-items:center!important;gap:6px!important;padding:3px 8px!important;
+}
+html[data-iphone-landscape] body.focus-performance #v100Transport {
+ grid-area:transport!important;display:flex!important;align-items:center;
+ gap:5px!important;flex-wrap:nowrap!important;margin:0!important;
+}
+html[data-iphone-landscape] #v100Hud .mobile-bpm {
+ display:flex;align-items:center;gap:4px;font-size:12px;white-space:nowrap;
+}
+html[data-iphone-landscape] #v100Hud #mobileBpm {
+ width:3em;height:var(--landscape-control-height);min-height:0!important;
+ padding:2px;box-sizing:border-box;text-align:center;font-size:16px;
+}
+html[data-iphone-landscape] #v100Hud .mobile-transpose {
+ grid-area:transpose;display:flex;align-items:center;gap:3px;
+}
+html[data-iphone-landscape] #mobileTransposeValue {
+ min-width:3.5em;text-align:center;color:inherit;font-size:12px;white-space:nowrap;
+}
+html[data-iphone-landscape] body.focus-performance #v100Transport button,
+html[data-iphone-landscape] body.focus-performance #v100Hud .mobile-transpose button,
+html[data-iphone-landscape] body.focus-performance #mobilePerformanceMenuToggle {
+ height:var(--landscape-control-height);min-height:0!important;min-width:36px!important;
+ width:auto!important;padding:3px 7px!important;box-sizing:border-box;
+ font-size:13px!important;white-space:nowrap!important;
+}
+html[data-iphone-landscape] body.focus-performance #mobilePerformanceMenuToggle {
+ grid-area:menu;display:block;border:1px solid #79a8c5;border-radius:8px;
+ color:#fff;background:#28516b;cursor:pointer;
+}
+html[data-iphone-landscape] body.focus-performance #v100Hud .mobile-performance-status {
+ grid-area:status;display:flex;justify-content:center;gap:6px;min-width:0;
+ white-space:nowrap;overflow:hidden;
+}
+html[data-iphone-landscape] #v100Hud #v100Measure,
+html[data-iphone-landscape] #v100Hud #v100State {font-size:11px;line-height:1.2}
+html[data-iphone-landscape] #v100Hud #v100BeatDots {display:none}
+html[data-iphone-landscape] body.focus-performance #mobileViewSettings[hidden] {display:none!important}
+html[data-iphone-landscape] body.focus-performance #mobileViewSettings:not([hidden]) {
+ grid-area:auto!important;position:absolute;top:100%;right:8px;
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:6px!important;width:min(390px,calc(100% - 16px));max-height:56dvh;
+ overflow:auto;overscroll-behavior:contain;margin:0;padding:8px;
+ box-sizing:border-box;border:1px solid #79a8c5;border-radius:8px;
+ background:#12263a;color:#f3f7fb;
+}
+html[data-iphone-landscape] #mobileViewSettings .score-layout-menu[open] {grid-column:1/-1}
+html[data-iphone-landscape] body.focus-performance #mobileViewSettings button,
+html[data-iphone-landscape] body.focus-performance #mobileViewSettings select {
+ width:100%;min-height:36px!important;box-sizing:border-box;margin:0!important;
+}
+html[data-iphone-landscape] body.focus-performance #focusFingeringPopup {
+ width:min(var(--finger-popup-width,116px),112px)!important;max-height:48dvh;
+ overflow:auto;z-index:105!important;
+}
+html[data-iphone-landscape] body.focus-performance #focusFingeringDiagram .diagram-svg {
+ max-height:31dvh;
+}
+</style>
 </head><body>
 <header><h1>🎸 <span id="currentSongTitle">弾き語りノート</span> <span class="small">Ver.108 UI調整</span></h1>
 <nav class="mode-tabs" aria-label="操作モード"><button type="button" class="mode-tab selected" data-mode="performance" onclick="setUiMode('performance')">🎤 弾き語り</button><button type="button" class="mode-tab" data-mode="edit" onclick="setUiMode('edit')">✍ 歌詞・コード入力</button><button type="button" id="myChordCreatorButton" class="mode-tab" onclick="openMyChordCreator()" title="コード名を入力してオリジナル運指を作成・編集">🎸 マイコード作成</button><button id="backToLibrary101" type="button" onclick="returnToLibrary101()">← マイ楽曲に戻る</button></nav>
@@ -3675,9 +3750,19 @@ function setSectionMarker(){
 const scoreLayoutKey='hiki_score_layout_v1';
 const scoreNarrowScreen=window.matchMedia('(max-width:700px)');
 const scoreColumnOptions=[2,3,4,8];
+const iphoneLandscapeScreen=window.matchMedia('(orientation:landscape) and (max-height:500px)');
+const isIPhone=/iPhone|iPod/.test(navigator.userAgent);
+function iphoneLandscapePerformance(){
+ return isIPhone&&iphoneLandscapeScreen.matches&&document.body.classList.contains('focus-performance');
+}
+function syncIPhoneLandscape(){
+ document.documentElement.toggleAttribute('data-iphone-landscape',isIPhone&&iphoneLandscapeScreen.matches);
+}
+syncIPhoneLandscape();
 let scoreLayout={};
 try{scoreLayout=JSON.parse(localStorage.getItem(scoreLayoutKey))||{}}catch{}
 function scoreColumns(){
+ if(iphoneLandscapePerformance())return scoreColumnOptions.includes(scoreLayout.landscapeColumns)?scoreLayout.landscapeColumns:4;
  if(scoreColumnOptions.includes(scoreLayout.columns))return scoreLayout.columns;
  return /iPhone|iPod/.test(navigator.userAgent)||scoreNarrowScreen.matches?2:4;
 }
@@ -3685,7 +3770,7 @@ function applyScoreLayout(){
  const sheet=document.getElementById('sheet');
  const columns=scoreColumns();
  sheet.style.setProperty('--score-columns',columns);
- sheet.style.setProperty('--score-min-column',columns>2?'106px':'0px');
+ sheet.style.setProperty('--score-min-column',columns>2&&!(iphoneLandscapePerformance()&&columns<=4)?'106px':'0px');
  sheet.dataset.lyricFrame=scoreLayout.frame==='row'?'row':'measure';
  for(const section of sheet.children){
   const rows=Array.from(section.querySelectorAll(':scope > .line'));
@@ -3719,13 +3804,22 @@ for(const menu of document.querySelectorAll('[data-score-layout-menu]')){
  </select></label>`;
  menu.addEventListener('change',event=>{
   const field=event.target;
-  if(field.dataset.scoreLayout==='columns')scoreLayout.columns=Number(field.value);
+  if(field.dataset.scoreLayout==='columns'){
+   if(iphoneLandscapePerformance())scoreLayout.landscapeColumns=Number(field.value);
+   else scoreLayout.columns=Number(field.value);
+  }
   if(field.dataset.scoreLayout==='frame')scoreLayout.frame=field.value;
   try{localStorage.setItem(scoreLayoutKey,JSON.stringify(scoreLayout))}catch{}
   applyScoreLayout();
  });
 }
 scoreNarrowScreen.addEventListener('change',applyScoreLayout);
+if(isIPhone)iphoneLandscapeScreen.addEventListener('change',()=>{
+ syncIPhoneLandscape();
+ if(!document.body.classList.contains('focus-performance'))return;
+ applyScoreLayout();
+ requestAnimationFrame(()=>scrollToPlayingBar(Math.floor(position/4),'instant'));
+});
 
 function applySectionMarkerLayout(){
  const entries=sectionMarkerEntries();renderSectionMarkerList();if(!entries.length)return;
@@ -3755,7 +3849,7 @@ holder.append(measureDots);
 holder.append(renderBeatGuide(barIndex));top.append(holder);let w=document.createElement('div');w.className='word';w.id='word-'+barIndex;const str=data.words[section][li][bi]||'';const lyric=document.createElement('div');lyric.className='lyric-text';lyric.textContent=str||'　';if(editing){const field=document.createElement('textarea');field.className='bar-lyric-input';field.value=str;field.placeholder='この小節の歌詞を入力・貼り付け';field.setAttribute('aria-label',(barIndex+1)+'小節目の歌詞');field.onchange=()=>{const current=data.words[section][li][bi]||'';if(current!==field.value){data.words[section][li][bi]=field.value;persist()} };field.onclick=ev=>ev.stopPropagation();w.append(field);lyric.style.display='none';}else{w.append(lyric);}const edit=document.createElement('button');edit.className='edit-lyric';edit.textContent='✎ 歌詞を編集';edit.onclick=()=>openEdit('lyric',barIndex);edit.style.display='none';w.append(edit);if(barIndex>0){const merge=document.createElement('button');merge.className='edit-lyric';merge.textContent='↩ 前の小節と結合';merge.onclick=(ev)=>{ev.stopPropagation();mergePreviousBar(barIndex)};w.append(merge)}w.onclick=()=>{if(document.body.dataset.uiMode==='daw')dawSelectPosition(barIndex);else selectWhiteSongBar(barIndex);if(!editing)setPosition(barIndex*4)};holder.append(w)});line.append(top);sec.append(line)});if(lines.some(row=>row.length))root.append(sec)}applySectionMarkerLayout();applyScoreLayout();document.getElementById('baseMeter').value=['4/4','3/4','2/4','6/8','5/4','7/8'].includes(data.baseMeter)?data.baseMeter:'4/4';lastBar=-1;lastBeat=-1;updateHighlight(false);updateCopyOptions();if(whiteSongSelectedBar>=allBars.length)whiteSongSelectedBar=0;selectWhiteSongBar(whiteSongSelectedBar);if(document.body.dataset.uiMode==='daw')dawClearVisuals();updateLoopControls();requestAnimationFrame(fitFocusLyrics)}
 let lastBar=-1,lastBeat=-1;
 // Ver.73: the legacy .bar is hidden; scroll the visible bar-wrap/lyrics instead.
-function scrollToPlayingBar(bar){
+function scrollToPlayingBar(bar,behavior='smooth'){
  if(!scrolling)return;
  const target=document.getElementById('word-'+bar)?.closest('.bar-wrap');
  if(!target)return;
@@ -3766,7 +3860,9 @@ function scrollToPlayingBar(bar){
  const headerBottom=header&&getComputedStyle(header).position==='sticky'?Math.max(0,header.getBoundingClientRect().bottom):0;
  const mobileHudVisible=hud&&hud.getClientRects().length>0;
  const hudBottom=mobileHudVisible?Math.max(0,hud.getBoundingClientRect().bottom):0;
- const obstructionBottom=Math.max(headerBottom,hudBottom);
+ const menu=iphoneLandscapePerformance()?document.getElementById('mobileViewSettings'):null;
+ const menuBottom=menu&&!menu.hidden?menu.getBoundingClientRect().bottom:0;
+ const obstructionBottom=Math.max(headerBottom,hudBottom,menuBottom);
  const r=target.getBoundingClientRect();
  const availableHeight=Math.max(0,window.innerHeight-obstructionBottom);
  const desiredTop=obstructionBottom+(mobileHudVisible?12:Math.min(90,Math.max(16,availableHeight*.15)));
@@ -3782,7 +3878,7 @@ function scrollToPlayingBar(bar){
  const max=Math.max(0,scrollNode.scrollHeight-scrollNode.clientHeight);
  const next=Math.max(0,Math.min(max,scrollNode.scrollTop+delta));
  if(Math.abs(next-scrollNode.scrollTop)>2){
-  scrollNode.scrollTo({top:next,behavior:'smooth'});
+  scrollNode.scrollTo({top:next,behavior});
  }
 }
 // Ver.100: compact meter-aware indicator; does not change the legacy four-slot timing model.
